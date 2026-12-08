@@ -71,10 +71,12 @@ plugins:
   - glightbox
 
 extra_css:
+  - stylesheets/viewer.css
   - stylesheets/extra.css
 
 extra_javascript:
   - assets/javascripts/header-theme.js
+  - assets/javascripts/viewer-bootstrap.js
 
 extra:
   personal_site_url: https://alvsanand.com
