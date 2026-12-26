@@ -13,6 +13,22 @@ and automated dependency updates.
   ![A dark hall of nested rings with one aligned seam glowing green](../assets/img/showcase/platform-operations/gitops-platform-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Git commit, then GitHub Actions, then ArgoCD ApplicationSets, then Namespace apps, then K3s cluster.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Git commit</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">GitHub Actions</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">ArgoCD ApplicationSets</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Namespace apps</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">K3s cluster</span></li>
+  </ol>
+  <p class="system-flow__note">Quality gates run before merge, and ArgoCD reconciles each namespace from the repositories.</p>
+</div>
+
 ## Problem
 
 Managing a heterogeneous cluster by hand does not scale and leaves no audit

@@ -39,7 +39,6 @@ theme:
     - search.highlight
     - search.share
     - search.suggest
-    - toc.integrate
 
 markdown_extensions:
   - attr_list
@@ -51,7 +50,7 @@ markdown_extensions:
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
-          class: mermaid
+          class: mermaid-source
           format: !!python/name:pymdownx.superfences.fence_code_format
   - admonition
   - pymdownx.blocks.caption
@@ -73,10 +72,13 @@ extra_css:
   - stylesheets/tokens.css
   - stylesheets/viewer.css
   - stylesheets/extra.css
+  - stylesheets/motion.css
 
 extra_javascript:
   - assets/javascripts/header-theme.js
   - assets/javascripts/viewer-bootstrap.js
+  - assets/javascripts/motion.js
+  - assets/javascripts/mermaid-motion.js
 
 extra:
   personal_site_url: https://alvsanand.com

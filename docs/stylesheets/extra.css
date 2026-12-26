@@ -140,6 +140,11 @@
 }
 
 /* ── Sidebar ──────────────────────────────────── */
+/* Per-page TOC index is disabled site-wide: hide its duplicate nav toggle. */
+.md-sidebar--primary label[for="__toc"] {
+  display: none !important;
+}
+
 [data-md-color-scheme="slate"] .md-nav__link--active {
   color: var(--display-accent);
   font-weight: 600;
@@ -446,23 +451,6 @@
 }
 
 /* ================================================
-   SHOWCASE - hero claim
-   ================================================ */
-.hero-claim {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 0 0 0.85rem;
-  color: var(--display-accent) !important;
-}
-
-@media (max-width: 640px) {
-  .hero-claim {
-    font-size: 1.6rem;
-  }
-}
-
-/* ================================================
    SHOWCASE - personal-site cross-link (footer)
    ================================================ */
 .personal-crosslink {
@@ -533,87 +521,6 @@ body {
 .band__text {
   max-width: 76rem;
   margin: 0 auto;
-}
-
-/* ================================================
-   SHOWCASE - hero band
-   ================================================ */
-.hero-band {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: 4rem calc(50vw - 50%) 3rem;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg);
-  color: var(--fg);
-  text-align: center;
-}
-
-.hero-band__media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  display: block;
-}
-
-.hero-band__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-}
-
-.hero-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--hero-scrim), var(--hero-glow);
-  pointer-events: none;
-}
-
-.hero-band__logo {
-  display: block;
-  flex: 0 0 auto;
-  width: 560px;
-  max-width: 80%;
-  height: auto;
-  margin: 0 auto 1.75rem;
-  filter: drop-shadow(var(--glow-logo));
-}
-
-.hero-band .hero-claim {
-  margin: 0 auto 0.9rem;
-  max-width: none;
-  font-size: 2.6rem;
-}
-
-.hero-band__sub {
-  max-width: 62ch;
-  margin: 0 auto 1.6rem;
-  color: var(--hero-muted);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-
-.hero-band__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 2.5rem;
-}
-
-.hero-band .link-pill {
-  margin-left: 0.15rem;
 }
 
 /* ================================================
@@ -925,10 +832,6 @@ body {
     padding-bottom: 2.5rem;
   }
 
-  .hero-band__media img {
-    object-position: center 34%;
-  }
-
   .work-grid,
   .cap-grid,
   .lesson-grid {
@@ -937,20 +840,6 @@ body {
 }
 
 @media (max-width: 640px) {
-  .hero-band {
-    min-height: auto;
-    padding-top: 4rem;
-    padding-bottom: 3rem;
-  }
-
-  .hero-band__media img {
-    object-position: center 38%;
-  }
-
-  .hero-band .hero-claim {
-    font-size: 1.9rem;
-  }
-
   .work-grid,
   .cap-grid,
   .lesson-grid {

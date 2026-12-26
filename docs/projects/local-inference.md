@@ -13,6 +13,22 @@ agents and available through a self-hosted chat UI.
   ![A dark room with a warm ceramic block pooling green light on the floor](../assets/img/showcase/ai-agents/local-inference-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Open WebUI + agents, then Ollama, then RTX 3060M, then qwen3.5:4b, then ollama-metrics.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Open WebUI + agents</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Ollama</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">RTX 3060M</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">qwen3.5:4b</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">ollama-metrics</span></li>
+  </ol>
+  <p class="system-flow__note">The GPU worker serves the local model for private chat and agent calls while cloud models cover the rest.</p>
+</div>
+
 ## Problem
 
 Not every AI workload can go to a cloud API. Operational data is sensitive, some

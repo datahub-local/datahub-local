@@ -13,6 +13,22 @@ cluster without handing them an unrestricted `kubectl` or Grafana session.
   ![A dark docking rack of six frosted apertures with light entering only](../assets/img/showcase/ai-agents/mcp-platform-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Agents, then MCP servers, then Prometheus + Loki, then K8s + Trino, then Verified facts.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Agents</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">MCP servers</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Prometheus + Loki</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">K8s + Trino</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Verified facts</span></li>
+  </ol>
+  <p class="system-flow__note">Each MCP server exposes a narrow read-only tool, so agents gather facts without cluster credentials.</p>
+</div>
+
 ## Problem
 
 An agent is only as trustworthy as the facts it gathers. The easy path, giving a

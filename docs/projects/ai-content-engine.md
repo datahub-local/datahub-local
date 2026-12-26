@@ -13,6 +13,22 @@ platform events into notifications, without a SaaS automation bill.
   ![A dark workshop with a loom of light producing a pale sheet](../assets/img/showcase/ai-agents/ai-content-engine-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Trigger, then n8n workflow, then AI nodes, then Draft + diagram, then Review + publish.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Trigger</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">n8n workflow</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">AI nodes</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Draft + diagram</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Review + publish</span></li>
+  </ol>
+  <p class="system-flow__note">Workflow definitions live in Git and deploy through the same GitOps path as the rest of the platform.</p>
+</div>
+
 ## Problem
 
 Repetitive knowledge work is low-value in isolation and high-volume in

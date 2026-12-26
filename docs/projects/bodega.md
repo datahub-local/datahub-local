@@ -15,6 +15,22 @@ spend digest, described by method, schema, and aggregate outcomes only.
 
 <p class="project-meta__note">Method, schema, and aggregates only; no shopping rows are published.</p>
 
+<div class="system-flow" role="img" aria-label="System flow: Invoices, then Airflow + OCR, then Iceberg, then dbt marts, then n8n digest.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Invoices</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Airflow + OCR</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Iceberg</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">dbt marts</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">n8n digest</span></li>
+  </ol>
+  <p class="system-flow__note">Invoices and receipts arrive through Airflow and OCR; only aggregate dbt marts reach n8n.</p>
+</div>
+
 ## Problem
 
 Household spending lives in invoice emails and paper receipts spread across

@@ -13,6 +13,22 @@ trustworthy rather than merely present.
   ![A wide root network under dark soil with pulsing nodes and one glowing branch](../assets/img/showcase/data-analytics/data-quality-lineage-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: dbt tests, then Lineage DAG, then Iceberg snapshots, then Polaris, then Trino.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">dbt tests</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Lineage DAG</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Iceberg snapshots</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Polaris</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Trino</span></li>
+  </ol>
+  <p class="system-flow__note">Tests fail bad models before publish, while snapshots and lineage keep each table history inspectable.</p>
+</div>
+
 ## Problem
 
 A pipeline that runs on schedule is not the same as one you can trust. Silent

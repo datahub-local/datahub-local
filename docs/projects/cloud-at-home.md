@@ -15,6 +15,22 @@ operated from Git. It is the foundation every other project runs on.
   <figcaption>The seven-node cluster, from the UPS and network switch to the ARM boards and the GPU node</figcaption>
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Ansible, then K3s, then ArgoCD, then Services, then Longhorn + Garage + NFS.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Ansible</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">K3s</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">ArgoCD</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Services</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Longhorn + Garage + NFS</span></li>
+  </ol>
+  <p class="system-flow__note">Provisioning, delivery, storage, and access are all defined in Git repositories.</p>
+</div>
+
 ## Problem
 
 Running production-like workloads at home means starting without the safety nets

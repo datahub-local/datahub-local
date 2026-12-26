@@ -8,7 +8,7 @@ The monitoring stack provides full-stack observability: metrics, logs, alerts, a
 
 ```mermaid
 flowchart TB
-    subgraph Sources
+    subgraph SOURCES["Sources"]
         Pods["All Pods\n(metrics endpoints)"]
         Nodes["Nodes\n(node-exporter)"]
         K8sAPI["Kubernetes API\n(kube-state-metrics)"]
@@ -35,10 +35,7 @@ flowchart TB
         Notify["Notifications\n(Slack, email, etc.)"]
     end
 
-    Pods --> Prometheus
-    Nodes --> Prometheus
-    K8sAPI --> Prometheus
-    Speedtest --> Prometheus
+    SOURCES --> Prometheus
     Pods -->|"stdout/stderr"| Promtail
     Promtail --> Loki
     Prometheus --> PromDB

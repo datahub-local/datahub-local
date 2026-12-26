@@ -16,6 +16,22 @@ ecosystem did not have.
   ![A dark loading bay with a stack of crates, one open and glowing green](../assets/img/showcase/open-source/oss-charts-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Cluster gap, then Chart or exporter, then Used on this cluster, then GHCR OCI, then helm install.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Cluster gap</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Chart or exporter</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Used on this cluster</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">GHCR OCI</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">helm install</span></li>
+  </ol>
+  <p class="system-flow__note">Every chart and exporter is used on this cluster first, then published as an OCI artifact.</p>
+</div>
+
 ## Problem
 
 Building a platform at home repeatedly runs into gaps in the ecosystem: charts

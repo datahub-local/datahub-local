@@ -45,6 +45,22 @@ const fullscreenPaths = {
 const EXPLODE_MS = 510;
 const FADE_HALF_MS = 70;
 
+const CAMERA_PRESETS = {
+  front: { offset: [0, 0.4, 76] },
+  rear: { offset: [0, 1.6, -76] },
+  top: { offset: [0, 54, 18] },
+  iso: { offset: [38, 22, 64] },
+};
+
+const ROLE_FILTERS = {
+  arm64: ["orpi4", "orpi5b-1", "orpi5b-2", "orpi5b-3"],
+  amd64: ["chuwiaubox", "cwwk"],
+  gpu: ["legion"],
+  nas: ["cwwk"],
+  network: ["hsw"],
+  power: ["usb-psu", "psu", "pdu", "ups", "rear-splitter", "chuwi-psu", "nas-psu"],
+};
+
 function modelCorners(group) {
   const points = [];
   group.updateWorldMatrix(true, true);
@@ -88,6 +104,21 @@ export function mount(root) {
           ${sceneButton("fullscreen", "Enter fullscreen", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${fullscreenPaths.enter}"/></svg>`)}
         </div>
       </div>
+      <div class="hw3d__views" role="group" aria-label="Camera views">
+        <button class="hw3d__view" type="button" data-view="front">Front</button>
+        <button class="hw3d__view" type="button" data-view="rear">Rear</button>
+        <button class="hw3d__view" type="button" data-view="top">Top</button>
+        <button class="hw3d__view" type="button" data-view="iso">Iso</button>
+      </div>
+      <div class="hw3d__roles" role="group" aria-label="Highlight devices by role">
+        <button class="hw3d__role is-active" type="button" data-role-filter="all" aria-pressed="true">All</button>
+        <button class="hw3d__role" type="button" data-role-filter="arm64" aria-pressed="false">ARM64</button>
+        <button class="hw3d__role" type="button" data-role-filter="amd64" aria-pressed="false">AMD64</button>
+        <button class="hw3d__role" type="button" data-role-filter="gpu" aria-pressed="false">GPU</button>
+        <button class="hw3d__role" type="button" data-role-filter="nas" aria-pressed="false">NAS</button>
+        <button class="hw3d__role" type="button" data-role-filter="network" aria-pressed="false">Network</button>
+        <button class="hw3d__role" type="button" data-role-filter="power" aria-pressed="false">Power</button>
+      </div>
       <div class="hw3d__loading">Building the rack</div>
     </div>
   `;
@@ -104,6 +135,8 @@ export function mount(root) {
   const modeLabel = viewportEl.querySelector(".hw3d__mode");
   const fullscreenButton = viewportEl.querySelector('[data-action="fullscreen"]');
   const loading = viewportEl.querySelector(".hw3d__loading");
+  const viewButtons = [...viewportEl.querySelectorAll("[data-view]")];
+  const roleButtons = [...viewportEl.querySelectorAll("[data-role-filter]")];
   const touch = window.matchMedia("(pointer: coarse)").matches;
   const narrowQuery = window.matchMedia("(max-width: 900px)");
   const rackView = () => narrowQuery.matches ? STACKED_RACK_VIEW : RACK_VIEW;
@@ -220,6 +253,26 @@ export function mount(root) {
 
   buildRackCables(rackRoot, deviceGroups);
 
+  const pulseGroup = new THREE.Group();
+  pulseGroup.name = "Cable signal pulses";
+  rackRoot.add(pulseGroup);
+  const pulseDots = [
+    ["Legion Ethernet lead", 0xd9b13c, 0.1, 0.000044],
+    ["UPS to rear splitter mains lead", 0xa3cf7a, 0.52, 0.000038],
+    ["GaN C1 to OrangePi 5B #1", 0xa3cf7a, 0.84, 0.00005],
+  ].map(([name, color, offset, speed]) => {
+    const cable = rackRoot.getObjectByName(name);
+    const curve = cable?.userData.curve;
+    if (!curve) return null;
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.24, 10, 8),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }),
+    );
+    dot.userData = { curve, offset, speed };
+    pulseGroup.add(dot);
+    return dot;
+  }).filter(Boolean);
+
   const allRackPickables = [];
   rackRoot.traverse((object) => {
     if (object.isMesh && object.userData.deviceId) allRackPickables.push(object);
@@ -263,6 +316,8 @@ export function mount(root) {
   let panelView = "details";
   let deviceOrigin = null;
   let fullscreenPending = false;
+  let roleFilter = "all";
+  let activeView = null;
   const isNativeFullscreen = () => document.fullscreenElement === stageEl;
   const isExpanded = () => stageEl.classList.contains("is-expanded");
   const sceneUI = new SceneUI(stageEl, {
@@ -286,6 +341,75 @@ export function mount(root) {
     },
   });
   viewer.addUpdate(() => sceneUI.render());
+  viewer.addUpdate(({ time }) => {
+    if (viewer.reducedMotion || pulseDots.length === 0 || mode !== "rack" || !viewer.visible) return;
+    pulseDots.forEach((dot) => {
+      const data = dot.userData;
+      const t = (time * data.speed + data.offset) % 1;
+      dot.position.copy(data.curve.getPointAt(t));
+      const fade = Math.min(1, t / 0.08, (1 - t) / 0.08);
+      dot.material.opacity = 0.18 + 0.72 * Math.max(0, fade);
+      const pulseScale = 0.78 + 0.34 * Math.sin(t * Math.PI);
+      dot.scale.setScalar(pulseScale);
+    });
+  });
+
+  function markActiveView(name) {
+    activeView = name;
+    viewButtons.forEach((button) => {
+      const active = button.dataset.view === name;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function applyCameraPreset(name) {
+    if (transitioning || mode === "internals" || !CAMERA_PRESETS[name]) return;
+    const view = rackView();
+    const target = new THREE.Vector3(view.target[0], view.target[1], view.target[2]);
+    const offset = CAMERA_PRESETS[name].offset;
+    viewer.setAutoRotate(false);
+    viewer.setView(
+      [target.x + offset[0], target.y + offset[1], target.z + offset[2]],
+      target,
+      { duration: 720 },
+    );
+    markActiveView(name);
+    setStatus(`${name.charAt(0).toUpperCase()}${name.slice(1)} view.`);
+  }
+
+  function applyRoleFilter(role, { announce = true } = {}) {
+    if (mode === "internals") return;
+    if (role !== "all" && !ROLE_FILTERS[role]) return;
+    roleFilter = role;
+    const ids = role === "all" ? null : ROLE_FILTERS[role];
+    Object.entries(deviceGroups).forEach(([id, group]) => {
+      group.visible = !ids || ids.includes(id);
+    });
+    viewer.setPickables(
+      allRackPickables.filter((object) => !ids || ids.includes(object.userData.deviceId)),
+    );
+    roleButtons.forEach((button) => {
+      const active = button.dataset.roleFilter === role;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    if (selectedDeviceId && ids && !ids.includes(selectedDeviceId)) {
+      selectedDeviceId = null;
+      deviceOrigin = null;
+      panelView = "details";
+      clearHover();
+      viewer.clearSelect();
+      viewer.setAutoRotate(false);
+      viewer.resetView();
+      markActiveView(null);
+      renderUi();
+    }
+    if (announce) {
+      const label = role === "all" ? "all devices" : `${role.toUpperCase()} devices`;
+      setStatus(`Showing ${label}.`);
+    }
+  }
 
   function updateCameraFov() {
     if (mode === "internals") return;
@@ -443,6 +567,7 @@ export function mount(root) {
   }
 
   function renderUi() {
+    stageEl.classList.toggle("is-internals", mode === "internals");
     let body;
     if (panelView === "menu") {
       body = menuHtml();
@@ -496,6 +621,7 @@ export function mount(root) {
     clearHover();
     viewer.clearSelect();
     const group = deviceId === "rack" ? rackGroup : deviceGroups[deviceId];
+    markActiveView(null);
     if (group) {
       viewer.setSelectTarget(group, 0.5);
       if (device.kind === "sbc") {
@@ -996,6 +1122,7 @@ export function mount(root) {
 
   function resetView() {
     if (transitioning) return;
+    markActiveView(null);
     viewer.setAutoRotate(false);
     if (mode === "internals") {
       const key = DEVICE_BY_ID[selectedDeviceId].internals.key ?? selectedDeviceId;
@@ -1022,9 +1149,22 @@ export function mount(root) {
     }
   });
 
+  viewportEl.querySelector(".hw3d__views").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-view]");
+    if (button) applyCameraPreset(button.dataset.view);
+  });
+
+  viewportEl.querySelector(".hw3d__roles").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-role-filter]");
+    if (button) applyRoleFilter(button.dataset.roleFilter);
+  });
+
+  viewer.canvas.addEventListener("pointerdown", () => markActiveView(null));
+
   updateSpinButton();
   syncFullscreen();
   renderUi();
+  applyRoleFilter("all", { announce: false });
 
   root.hw3dViewer = {
     stage: viewer,

@@ -30,7 +30,7 @@
   <link rel="preload" href="{{ 'assets/fonts/jetbrains-mono-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   {% if page and page.is_homepage %}
     <link rel="preload" href="{{ 'assets/img/homelab_20260920_ai.webp' | url }}" as="image" type="image/webp" fetchpriority="high">
-    <script>document.documentElement.classList.add("home-dark");</script>
+    <script>document.documentElement.classList.add("home-dark", "home-motion");</script>
   {% endif %}
 {% endblock %}
 
@@ -49,6 +49,26 @@
         </span>
         <span class="personal-crosslink__text">Alvaro Santos Andres</span>
       </a>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{#
+  The per-page table of contents ("index") is intentionally omitted site-wide.
+  Primary navigation stays in the template's default position; the custom CSS
+  orders it on the right on wide screens.
+#}
+{% block site_nav %}
+  {% if nav %}
+    {% if page.meta and page.meta.hide %}
+      {% set hidden = "hidden" if "navigation" in page.meta.hide %}
+    {% endif %}
+    <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" {{ hidden }}>
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner">
+          {% include "partials/nav.html" %}
+        </div>
+      </div>
     </div>
   {% endif %}
 {% endblock %}

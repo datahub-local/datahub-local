@@ -4,6 +4,123 @@ This page describes the logical and physical cluster architecture, storage desig
 
 ---
 
+## Cluster map
+
+Pick a node, the switch, or the UPS to inspect its role and specifications. Selecting a device lights up its links on the rack fabric.
+
+<div class="cluster-map" id="cluster-map-widget">
+  <section class="cluster-panel" aria-labelledby="cluster-stage-title">
+    <div class="cluster-panel__head">
+      <h3 class="cluster-panel__title" id="cluster-stage-title">Seven nodes, one rack fabric</h3>
+      <div class="cluster-legend" aria-label="Role legend">
+        <span class="cluster-legend__item"><i class="cluster-dot cluster-dot--arm"></i>ARM64</span>
+        <span class="cluster-legend__item"><i class="cluster-dot cluster-dot--amd"></i>AMD64</span>
+        <span class="cluster-legend__item"><i class="cluster-dot cluster-dot--gpu"></i>GPU</span>
+        <span class="cluster-legend__item"><i class="cluster-dot cluster-dot--nas"></i>NAS</span>
+        <span class="cluster-legend__item"><i class="cluster-dot cluster-dot--network"></i>Network</span>
+        <span class="cluster-legend__item"><i class="cluster-dot cluster-dot--power"></i>Power</span>
+      </div>
+    </div>
+
+    <div class="cluster-stage">
+      <svg class="cluster-svg" viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cluster-svg-title cluster-svg-desc">
+        <title id="cluster-svg-title">Cluster network map</title>
+        <desc id="cluster-svg-desc">Nine devices around a managed switch: OrangePi 4 LTS, three OrangePi 5B workers, CHUWI AuBox, CWWK NAS, Lenovo Legion GPU worker, HORACO switch, and CyberPower UPS.</desc>
+        <g class="cluster-frame" aria-hidden="true">
+          <path d="M20 36 V20 H36" />
+          <path d="M864 20 H880 V36" />
+          <path d="M880 414 V430 H864" />
+          <path d="M36 430 H20 V414" />
+        </g>
+        <g aria-hidden="true">
+          <path class="cluster-link is-active" data-node="orpi4" d="M424 80 C330 118 190 105 126 144" />
+          <path class="cluster-link is-active" data-node="orpi5b-1" d="M432 80 C405 116 368 124 342 144" />
+          <path class="cluster-link is-active" data-node="orpi5b-2" d="M465 80 C498 112 532 126 558 144" />
+          <path class="cluster-link is-active" data-node="orpi5b-3" d="M476 80 C560 118 700 118 774 144" />
+          <path class="cluster-link is-active" data-node="chuwiaubox" d="M420 80 C320 160 200 220 126 274" />
+          <path class="cluster-link is-active" data-node="cwwk" d="M450 80 C444 160 452 220 450 274" />
+          <path class="cluster-link is-active" data-node="legion" d="M480 80 C590 160 710 220 774 274" />
+          <path class="cluster-link cluster-link--power" data-node="cwwk" d="M450 320 V382" />
+        </g>
+        <text class="cluster-link-label" x="732" y="76">Switch fabric</text>
+        <text class="cluster-link-label" x="468" y="356">USB NUT</text>
+      </svg>
+
+      <button class="cluster-node cluster-node--hsw is-active" type="button" data-node="hsw" aria-pressed="true" style="--i: 0">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--network"></span><span class="cluster-node__kind">Network</span></span>
+        <span class="cluster-node__name">HORACO switch</span>
+        <span class="cluster-node__meta">8×2.5GbE · 10G SFP+</span>
+      </button>
+      <button class="cluster-node cluster-node--orpi4" type="button" data-node="orpi4" aria-pressed="false" style="--i: 1">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--arm"></span><span class="cluster-node__kind">Control</span></span>
+        <span class="cluster-node__name">OrangePi 4 LTS</span>
+        <span class="cluster-node__meta">RK3399 · 4 GB</span>
+      </button>
+      <button class="cluster-node cluster-node--orpi5b-1" type="button" data-node="orpi5b-1" aria-pressed="false" style="--i: 2">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--arm"></span><span class="cluster-node__kind">ARM64</span></span>
+        <span class="cluster-node__name">OrangePi 5B #1</span>
+        <span class="cluster-node__meta">8 cores · 16 GB</span>
+      </button>
+      <button class="cluster-node cluster-node--orpi5b-2" type="button" data-node="orpi5b-2" aria-pressed="false" style="--i: 3">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--arm"></span><span class="cluster-node__kind">ARM64</span></span>
+        <span class="cluster-node__name">OrangePi 5B #2</span>
+        <span class="cluster-node__meta">8 cores · 16 GB</span>
+      </button>
+      <button class="cluster-node cluster-node--orpi5b-3" type="button" data-node="orpi5b-3" aria-pressed="false" style="--i: 4">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--arm"></span><span class="cluster-node__kind">ARM64</span></span>
+        <span class="cluster-node__name">OrangePi 5B #3</span>
+        <span class="cluster-node__meta">8 cores · 16 GB</span>
+      </button>
+      <button class="cluster-node cluster-node--chuwiaubox" type="button" data-node="chuwiaubox" aria-pressed="false" style="--i: 5">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--amd"></span><span class="cluster-node__kind">AMD64</span></span>
+        <span class="cluster-node__name">CHUWI AuBox</span>
+        <span class="cluster-node__meta">8c/16t · 48 GB</span>
+      </button>
+      <button class="cluster-node cluster-node--cwwk" type="button" data-node="cwwk" aria-pressed="false" style="--i: 6">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--nas"></span><span class="cluster-node__kind">NAS + AMD64</span></span>
+        <span class="cluster-node__name">CWWK NAS</span>
+        <span class="cluster-node__meta">N305 · 3×1 TB RAID</span>
+      </button>
+      <button class="cluster-node cluster-node--legion" type="button" data-node="legion" aria-pressed="false" style="--i: 7">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--gpu"></span><span class="cluster-node__kind">GPU</span></span>
+        <span class="cluster-node__name">Lenovo Legion</span>
+        <span class="cluster-node__meta">RTX 3060M · 24 GB</span>
+      </button>
+      <button class="cluster-node cluster-node--ups" type="button" data-node="ups" aria-pressed="false" style="--i: 8">
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--power"></span><span class="cluster-node__kind">Power</span></span>
+        <span class="cluster-node__name">CyberPower UPS</span>
+        <span class="cluster-node__meta">1500 VA · NUT monitoring</span>
+      </button>
+    </div>
+  </section>
+
+  <aside class="cluster-hud" aria-labelledby="cluster-hud-title">
+    <div class="cluster-hud__top">
+      <p class="cluster-hud__counter" id="cluster-hud-counter">Map 01 / 09</p>
+      <span class="cluster-hud__role" id="cluster-hud-role">Cluster network fabric</span>
+    </div>
+    <h3 class="cluster-hud__name" id="cluster-hud-title">HORACO switch</h3>
+    <p class="cluster-hud__desc" id="cluster-hud-desc">The managed switch carries cluster traffic between every node and the router. Port isolation protects NAS throughput and VLANs keep cluster traffic away from the home LAN.</p>
+    <dl class="cluster-hud__specs" id="cluster-hud-specs">
+      <div><dt>Role</dt><dd>Cluster network fabric</dd></div>
+      <div><dt>Ports</dt><dd>8 × 2.5GbE, 1 × 10G SFP+</dd></div>
+      <div><dt>Switching</dt><dd>60 Gbps, port isolation, VLANs</dd></div>
+      <div><dt>Uplink</dt><dd>Home router and Tailscale path</dd></div>
+      <div><dt>Power</dt><dd>12 V DC from the GaN supply path</dd></div>
+    </dl>
+    <div class="cluster-hud__spacer"></div>
+    <div class="cluster-hud__actions" role="group" aria-label="Node navigation">
+      <button class="cluster-ctl" type="button" id="cluster-prev" aria-label="Previous device">Previous</button>
+      <button class="cluster-ctl" type="button" id="cluster-next" aria-label="Next device">Next</button>
+    </div>
+    <div class="cluster-hud__foot">
+      <a class="cluster-hud__link" href="../../cluster_setup/hardware/">Open the hardware page</a>
+      <a class="cluster-hud__link" href="../../projects/cloud-at-home/">Read the cluster case study</a>
+    </div>
+    <p class="cluster-hud__status" id="cluster-status" role="status">Selected HORACO switch.</p>
+  </aside>
+</div>
+
 ## General
 
 High-level view of the cluster: how nodes, networking, and storage components relate to each other.
@@ -17,51 +134,49 @@ graph TB
     classDef network fill:#00695C,color:#fff,stroke:#26C6DA,stroke-width:2px
     classDef storage fill:#E65100,color:#fff,stroke:#FFA726,stroke-width:2px
 
-    subgraph Internet
+    subgraph INTERNET["Internet"]
         DNS["🌍 External DNS"]:::internet
         GHCR["📦 GitHub Container Registry"]:::internet
     end
 
-    subgraph "Home Network"
+    subgraph HOME["Home Network"]
         Router["🏠 Home Router"]:::network
 
-        subgraph "K3s Cluster"
-            subgraph "Control Plane"
+        subgraph K3S["K3s Cluster"]
+            subgraph NETW["Networking"]
+                Traefik["🔀 Traefik\nIngress"]:::network
+                Tailscale["🔒 Tailscale\nVPN"]:::network
+            end
+
+            subgraph CPG["Control Plane"]
                 CP["🎛️ orpi-0\nOrangePi 4 LTS"]:::control
             end
 
-            subgraph "ARM64 Workers"
-                W1["🟠 orpi-1\nOrangePi 5B 16G"]:::armWorker
-                W2["🟠 orpi-2\nOrangePi 5B 16G"]:::armWorker
-                W3["🟠 orpi-3\nOrangePi 5B 16G"]:::armWorker
+            subgraph STOR["Storage"]
+                Longhorn["💾 Longhorn\nDistributed Block"]:::storage
+                Garage["🪣 Garage\nS3 Object Store"]:::storage
+                NFS["📁 NFS\nNAS Shares"]:::storage
             end
 
-            subgraph "AMD64 Workers"
+            subgraph AMD["AMD64 Workers"]
                 W4["🔵 amd-1\nCHUWI AuBox 32G"]:::amdWorker
                 W5["🔵 amd-2\nAMD64 worker"]:::amdWorker
                 W6["💾 nas\nCWWK X86-P5 N305"]:::amdWorker
             end
 
-            subgraph "Networking"
-                Traefik["🔀 Traefik\nIngress"]:::network
-                Tailscale["🔒 Tailscale\nVPN"]:::network
-            end
-
-            subgraph "Storage"
-                Longhorn["💾 Longhorn\nDistributed Block"]:::storage
-                Garage["🪣 Garage\nS3 Object Store"]:::storage
-                NFS["📁 NFS\nNAS Shares"]:::storage
+            subgraph ARM["ARM64 Workers"]
+                W1["🟠 orpi-1\nOrangePi 5B 16G"]:::armWorker
+                W2["🟠 orpi-2\nOrangePi 5B 16G"]:::armWorker
+                W3["🟠 orpi-3\nOrangePi 5B 16G"]:::armWorker
             end
         end
     end
 
-    Router --> Traefik
-    Traefik --> CP
-    CP --> W1 & W2 & W3 & W4 & W5 & W6
-    Longhorn --> W1 & W2 & W3
-    Garage --> W1 & W2 & W3
-    NFS --> W5
     DNS --> Router
+    Router --> NETW
+    NETW --> CPG
+    CPG --> ARM
+    CPG --> AMD
 ```
 
 ---
@@ -159,41 +274,88 @@ Storage is split by access pattern and cost profile — fast NVMe for latency-se
 
 > **Design principle:** Put the _right_ data on the _right_ storage. Longhorn replicas on NVMe make PostgreSQL snappy; Garage on a single NVMe NAS node is fast enough for object storage at a fraction of the cost; HDD RAID covers everything that just needs capacity.
 
+<p class="flow-diagram__eyebrow">Storage routing</p>
+<div class="storage-lanes" aria-label="Storage tiers by access pattern">
+  <div class="storage-lane">
+    <span class="storage-lane__source">Stateful services</span>
+    <span class="storage-lane__arrow" aria-hidden="true"></span>
+    <span class="storage-lane__tier"><b>Longhorn</b><small>NVMe · replicated block</small></span>
+    <span class="storage-lane__arrow" aria-hidden="true"></span>
+    <span class="storage-lane__target">PostgreSQL · Redpanda · Valkey</span>
+  </div>
+  <div class="storage-lane">
+    <span class="storage-lane__source">Analytics and logs</span>
+    <span class="storage-lane__arrow" aria-hidden="true"></span>
+    <span class="storage-lane__tier"><b>Garage S3</b><small>NVMe on CWWK NAS</small></span>
+    <span class="storage-lane__arrow" aria-hidden="true"></span>
+    <span class="storage-lane__target">Iceberg tables · Spark outputs · Loki logs</span>
+  </div>
+  <div class="storage-lane">
+    <span class="storage-lane__source">Bulk files</span>
+    <span class="storage-lane__arrow" aria-hidden="true"></span>
+    <span class="storage-lane__tier"><b>NFS</b><small>3×1 TB HDD RAID</small></span>
+    <span class="storage-lane__arrow" aria-hidden="true"></span>
+    <span class="storage-lane__target">Media library · exports · archives</span>
+  </div>
+</div>
+
 ---
 
 ## Observability
 
 Prometheus runs as a single replica in `monitoring` and discovers scrape targets through 20 `ServiceMonitor` resources across the cluster. Logs are shipped via Promtail to Loki. Alerts flow from Prometheus AlertManager to Robusta and notification channels.
 
-```mermaid
-flowchart LR
-    classDef source fill:#1565C0,color:#fff,stroke:#42A5F5,stroke-width:2px
-    classDef collector fill:#2E7D32,color:#fff,stroke:#66BB6A,stroke-width:2px
-    classDef store fill:#4527A0,color:#fff,stroke:#9575CD,stroke-width:2px
-    classDef alerting fill:#B71C1C,color:#fff,stroke:#EF5350,stroke-width:2px
-    classDef viz fill:#00695C,color:#fff,stroke:#26C6DA,stroke-width:2px
-    classDef notify fill:#E65100,color:#fff,stroke:#FFA726,stroke-width:2px
-
-    Pods["📦 All Pods\n(metrics + logs)"]:::source
-    NodeExporter["📊 Node Exporter\n(per node)"]:::collector
-    Promtail["📋 Promtail\n(log shipper)"]:::collector
-    Prometheus["🔥 Prometheus\n(metrics)"]:::store
-    Loki["🗃️ Loki\n(logs)"]:::store
-    AlertManager["🚨 AlertManager"]:::alerting
-    Grafana["📈 Grafana\n(dashboards)"]:::viz
-    Robusta["🤖 Robusta\n(K8s monitoring)"]:::alerting
-    Notifications["📲 Slack / Email"]:::notify
-
-    Pods --> Promtail
-    Pods --> NodeExporter
-    NodeExporter --> Prometheus
-    Promtail --> Loki
-    Prometheus --> AlertManager
-    Prometheus --> Grafana
-    Loki --> Grafana
-    AlertManager --> Robusta
-    Robusta -->|"enriched alerts"| Notifications
-```
+<div class="flow-diagram" data-flow-diagram aria-label="Observability pipeline from node exporters to alert notifications">
+  <div class="flow-diagram__head">
+    <div>
+      <p class="flow-diagram__eyebrow">Signal path</p>
+      <h3 class="flow-diagram__heading">From node metrics and logs to enriched alerts</h3>
+    </div>
+    <div class="flow-diagram__controls" role="group" aria-label="Diagram controls">
+      <button class="flow-diagram__ctl" type="button" data-flow-prev aria-label="Previous step" disabled>Back</button>
+      <button class="flow-diagram__ctl flow-diagram__ctl--primary" type="button" data-flow-auto aria-pressed="false">Auto tour</button>
+      <button class="flow-diagram__ctl" type="button" data-flow-next aria-label="Next step">Next</button>
+    </div>
+  </div>
+  <div class="flow-diagram__stage">
+    <div class="flow-diagram__rail" aria-hidden="true">
+      <span class="flow-diagram__rail-fill"></span>
+      <span class="flow-diagram__pulse"></span>
+    </div>
+    <ol class="flow-diagram__steps" style="--flow-count: 5">
+      <li><button class="flow-step is-active" type="button" data-flow-step aria-current="step" data-desc="Node Exporter collects hardware and node metrics while Promtail tails pod logs from every node.">
+        <span class="flow-step__index">01</span>
+        <span class="flow-step__name">Node Exporter + Promtail</span>
+        <span class="flow-step__meta">Every node</span>
+      </button></li>
+      <li><button class="flow-step" type="button" data-flow-step data-desc="Prometheus stores the metrics and evaluates rules. Loki stores the logs for LogQL queries.">
+        <span class="flow-step__index">02</span>
+        <span class="flow-step__name">Prometheus + Loki</span>
+        <span class="flow-step__meta">Metrics and logs</span>
+      </button></li>
+      <li><button class="flow-step" type="button" data-flow-step data-desc="Grafana sits over both datasources with cluster, data, and service dashboards.">
+        <span class="flow-step__index">03</span>
+        <span class="flow-step__name">Grafana</span>
+        <span class="flow-step__meta">Dashboards</span>
+      </button></li>
+      <li><button class="flow-step" type="button" data-flow-step data-desc="AlertManager groups and routes firing alerts from Prometheus rules.">
+        <span class="flow-step__index">04</span>
+        <span class="flow-step__name">AlertManager</span>
+        <span class="flow-step__meta">Rules and routing</span>
+      </button></li>
+      <li><button class="flow-step" type="button" data-flow-step data-desc="Robusta adds Kubernetes context and delivers notifications to Slack or email.">
+        <span class="flow-step__index">05</span>
+        <span class="flow-step__name">Robusta + Slack</span>
+        <span class="flow-step__meta">Enriched alerts</span>
+      </button></li>
+    </ol>
+  </div>
+  <div class="flow-diagram__detail" aria-live="polite">
+    <p class="flow-diagram__counter">Step 01 / 05</p>
+    <h4 class="flow-diagram__title">Node Exporter + Promtail</h4>
+    <p class="flow-diagram__desc">Node Exporter collects hardware and node metrics while Promtail tails pod logs from every node.</p>
+  </div>
+</div>
 
 ---
 
@@ -201,45 +363,57 @@ flowchart LR
 
 Everything in the cluster is managed as code. No manual `kubectl apply` for services — all changes flow through Git.
 
-```mermaid
-flowchart LR
-    classDef dev fill:#1565C0,color:#fff,stroke:#42A5F5,stroke-width:2px
-    classDef bootstrap fill:#2E7D32,color:#fff,stroke:#66BB6A,stroke-width:2px
-    classDef secrets fill:#B71C1C,color:#fff,stroke:#EF5350,stroke-width:2px
-    classDef core fill:#4527A0,color:#fff,stroke:#9575CD,stroke-width:2px
-    classDef workflow fill:#00695C,color:#fff,stroke:#26C6DA,stroke-width:2px
-    classDef cluster fill:#E65100,color:#fff,stroke:#FFA726,stroke-width:2px
-
-    Dev["👨‍💻 Developer / Me\n(git push)"]:::dev
-
-    subgraph "Bootstrap Layer"
-        Ansible["datahub-local-bootstrap\n(Ansible)\n• Install K3s\n• Configure OS\n• Deploy ArgoCD"]:::bootstrap
-    end
-
-    subgraph "Secrets Layer"
-        Secrets["datahub-local-secrets\n(Private)\n• Encrypted secrets\n• API keys\n• Credentials"]:::secrets
-    end
-
-    subgraph "Core Layer"
-        Core["datahub-local-core\n(Helmfile)\n• ApplicationSets\n• All services\n• 7 namespaces"]:::core
-    end
-
-    subgraph "AI Layer"
-        AI["datahub-local-ai\n• n8n AI\n• Airflow DAGs\n• dbt · dlt"]:::workflow
-    end
-
-    subgraph "K3s Cluster"
-        ArgoCD["🔄 ArgoCD\n(GitOps controller)"]:::cluster
-        Services["🚀 Running Services\n(Pods, Deployments,\nStatefulSets)"]:::cluster
-    end
-
-    Dev -->|"1. provision"| Ansible
-    Ansible -->|"2. installs"| ArgoCD
-    Secrets -->|"3. sync"| ArgoCD
-    Core -->|"4. sync"| ArgoCD
-    AI -->|"5. sync"| ArgoCD
-    ArgoCD -->|"reconciles"| Services
-```
+<div class="flow-diagram" data-flow-diagram aria-label="GitOps delivery flow from commit to running workloads">
+  <div class="flow-diagram__head">
+    <div>
+      <p class="flow-diagram__eyebrow">Delivery flow</p>
+      <h3 class="flow-diagram__heading">From commit to reconciled cluster</h3>
+    </div>
+    <div class="flow-diagram__controls" role="group" aria-label="Diagram controls">
+      <button class="flow-diagram__ctl" type="button" data-flow-prev aria-label="Previous step" disabled>Back</button>
+      <button class="flow-diagram__ctl flow-diagram__ctl--primary" type="button" data-flow-auto aria-pressed="false">Auto tour</button>
+      <button class="flow-diagram__ctl" type="button" data-flow-next aria-label="Next step">Next</button>
+    </div>
+  </div>
+  <div class="flow-diagram__stage">
+    <div class="flow-diagram__rail" aria-hidden="true">
+      <span class="flow-diagram__rail-fill"></span>
+      <span class="flow-diagram__pulse"></span>
+    </div>
+    <ol class="flow-diagram__steps" style="--flow-count: 5">
+      <li><button class="flow-step is-active" type="button" data-flow-step aria-current="step" data-desc="Every change starts as a commit in a reviewed repository.">
+        <span class="flow-step__index">01</span>
+        <span class="flow-step__name">Git commit</span>
+        <span class="flow-step__meta">Source of truth</span>
+      </button></li>
+      <li><button class="flow-step" type="button" data-flow-step data-desc="Lint, tests, and dry-runs must pass before a change can merge.">
+        <span class="flow-step__index">02</span>
+        <span class="flow-step__name">GitHub Actions</span>
+        <span class="flow-step__meta">Quality gate</span>
+      </button></li>
+      <li><button class="flow-step" type="button" data-flow-step data-desc="ArgoCD watches the repositories and reconciles the declared state.">
+        <span class="flow-step__index">03</span>
+        <span class="flow-step__name">ArgoCD</span>
+        <span class="flow-step__meta">GitOps sync</span>
+      </button></li>
+      <li><button class="flow-step" type="button" data-flow-step data-desc="Helmfile ApplicationSets expand into one ArgoCD Application for each namespace.">
+        <span class="flow-step__index">04</span>
+        <span class="flow-step__name">ApplicationSets</span>
+        <span class="flow-step__meta">One app per namespace</span>
+      </button></li>
+      <li><button class="flow-step" type="button" data-flow-step data-desc="Server-side apply updates the workloads, with auto-sync on every commit to HEAD.">
+        <span class="flow-step__index">05</span>
+        <span class="flow-step__name">K3s cluster</span>
+        <span class="flow-step__meta">Running workloads</span>
+      </button></li>
+    </ol>
+  </div>
+  <div class="flow-diagram__detail" aria-live="polite">
+    <p class="flow-diagram__counter">Step 01 / 05</p>
+    <h4 class="flow-diagram__title">Git commit</h4>
+    <p class="flow-diagram__desc">Every change starts as a commit in a reviewed repository.</p>
+  </div>
+</div>
 
 ### Deployment Flow
 

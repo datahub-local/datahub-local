@@ -13,6 +13,22 @@ proactive AI loop above the rule-based one.
   ![A dark field of ripples with a suspended lens and one ringed pulse](../assets/img/showcase/platform-operations/observability-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Prometheus + Promtail, then Loki, then Grafana, then AlertManager, then Robusta + Slack.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Prometheus + Promtail</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Loki</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Grafana</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">AlertManager</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Robusta + Slack</span></li>
+  </ol>
+  <p class="system-flow__note">Metrics, logs, dashboards, and enriched alerting cover every layer of the cluster.</p>
+</div>
+
 ## Problem
 
 A platform you cannot see is a platform you cannot operate or trust. In an

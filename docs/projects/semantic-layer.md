@@ -13,6 +13,20 @@ agents query the same governed definitions instead of raw object storage.
   ![Many light beams converging through a brass lens onto one illuminated plane](../assets/img/showcase/data-analytics/semantic-layer-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: dbt marts, then Polaris, then Trino, then Superset + agents.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">dbt marts</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Polaris</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Trino</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Superset + agents</span></li>
+  </ol>
+  <p class="system-flow__note">dbt defines the marts, Polaris versions the tables, and Trino serves the same SQL surface to BI and agents.</p>
+</div>
+
 ## Problem
 
 Raw Iceberg tables in object storage are a poor interface. Column names drift,

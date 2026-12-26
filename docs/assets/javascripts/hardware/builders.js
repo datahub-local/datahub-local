@@ -1802,6 +1802,7 @@ function addCable(parent, points, color = 0x2a2f28, radius = 0.14, width = 1) {
     geometry,
     new THREE.MeshStandardMaterial({ color, metalness: 0.1, roughness: 0.8 }),
   );
+  mesh.userData.curve = curve;
   mesh.castShadow = false;
   parent.add(mesh);
   return mesh;

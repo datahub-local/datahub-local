@@ -13,6 +13,22 @@ questions that would otherwise mean several dashboards and a `kubectl` session.
   ![A foggy dark hall where a lantern beam draws particles into a ring](../assets/img/showcase/ai-agents/oracle-responder-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Question, then Sympozium, then MCP tools, then Ollama, then Cited answer.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Question</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Sympozium</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">MCP tools</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Ollama</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Cited answer</span></li>
+  </ol>
+  <p class="system-flow__note">The responder persona gathers cluster and repository facts, then answers with evidence in a fixed format.</p>
+</div>
+
 ## Problem
 
 Operational questions are usually cross-cutting: *why is this service

@@ -15,6 +15,22 @@ once it is live.
   ![A dark workbench with one arm threading green filament from a ticket across many slate plates](../assets/img/showcase/ai-agents/agentic-code-automation-hero.webp){ width="1024" }
 </figure>
 
+<div class="system-flow" role="img" aria-label="System flow: Issue + board, then Hermes, then OpenCode agent, then Tests + review, then Pull request.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Issue + board</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Hermes</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">OpenCode agent</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Tests + review</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Pull request</span></li>
+  </ol>
+  <p class="system-flow__note">Hermes owns board state, the agent writes code, and the owner keeps review, merge, and testing.</p>
+</div>
+
 ## Problem
 
 Fifteen repositories, one owner, and a steady supply of small changes. The work
@@ -133,8 +149,7 @@ flowchart TB
     OpenCode -->|"branch, commit, pull request"| GitHub
     OpenCode -->|"model calls"| LiteLLM
     LiteLLM -->|"local model"| Ollama
-    LiteLLM -->|"hosted models"| OpenCodeGo
-    LiteLLM -->|"hosted models"| OpenRouter
+    LiteLLM -->|"hosted models"| Providers
     GitHub -->|"watch main, merge deploys"| ArgoCD
     ArgoCD -->|"deploy"| Cluster
 ```

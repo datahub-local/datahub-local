@@ -30,11 +30,7 @@ flowchart TB
         ANSIBLE["Ansible\nmanual run"]:::deploy
     end
 
-    RENOVATE -->|"auto PRs on schedule"| BOOTSTRAP
-    RENOVATE -->|"auto PRs on schedule"| CORE
-    RENOVATE -->|"auto PRs on schedule"| SECRETS
-    RENOVATE -->|"auto PRs on schedule"| AI
-    RENOVATE -->|"auto PRs on schedule"| DOCS
+    RENOVATE -->|"auto PRs on schedule"| REPOS
 
     BOOTSTRAP --> GHA
     CORE --> GHA

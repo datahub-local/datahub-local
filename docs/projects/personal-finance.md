@@ -16,6 +16,22 @@ published.
 
 <p class="project-meta__note">Method, schema, and aggregates only; no transactions or balances are published.</p>
 
+<div class="system-flow" role="img" aria-label="System flow: Drive sync, then dlt, then Iceberg, then dbt, then Trino + Superset.">
+  <p class="system-flow__label">System flow</p>
+  <ol class="system-flow__list">
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Drive sync</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">dlt</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Iceberg</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">dbt</span></li>
+    <li class="system-flow__arrow" aria-hidden="true">→</li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Trino + Superset</span></li>
+  </ol>
+  <p class="system-flow__note">A Google Drive gateway lands documents in Garage, and dlt normalizes them into Iceberg tables.</p>
+</div>
+
 ## Problem
 
 Personal finance data is sensitive, inconsistent, and spread across formats:

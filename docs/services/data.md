@@ -30,8 +30,8 @@ flowchart LR
     Airflow -->|"trigger"| Redpanda
     Spark -->|"write"| Garage
     Redpanda -->|"consume"| Spark
-    Garage -->|"Iceberg tables"| Nessie
-    Nessie -->|"catalog"| Trino
+    Garage -->|"Iceberg tables"| Polaris
+    Polaris -->|"catalog"| Trino
     Garage -->|"query"| Trino
     PG -->|"query"| Trino
     Trino -->|"SQL results"| Superset
@@ -54,7 +54,7 @@ Airflow is the orchestration backbone. All data pipeline schedules — ETL jobs,
 
 <div class="svc-tags"><span class="svc-tag">analytics</span> <span class="svc-tag">sql</span> <span class="svc-tag">data-lakehouse</span> <span class="svc-tag">federated-query</span></div>
 
-Trino is the query layer of the data lakehouse. It federates queries across all data sources — no ETL needed to join a PostgreSQL table with an Iceberg table stored in Garage S3. Connectors: Iceberg (via Nessie), PostgreSQL, Hive, and S3. Used for ad-hoc analytics and as the backend for Superset dashboards.
+Trino is the query layer of the data lakehouse. It federates queries across all data sources — no ETL needed to join a PostgreSQL table with an Iceberg table stored in Garage S3. Connectors: Iceberg (via Polaris), PostgreSQL, Hive, and S3. Used for ad-hoc analytics and as the backend for Superset dashboards.
 
 ---
 
@@ -78,7 +78,7 @@ Redpanda replaces Kafka with a leaner, faster, single-binary implementation. Use
 
 <div class="svc-tags"><span class="svc-tag">data-catalog</span> <span class="svc-tag">iceberg</span> <span class="svc-tag">versioning</span> <span class="svc-tag">lakehouse</span></div>
 
-Nessie acts as the catalog for all Iceberg tables stored in Garage S3. It enables **table versioning** — you can create branches of your data, experiment with transformations, and merge changes back, just like Git. Trino and Spark both connect to Nessie as their Iceberg catalog; PostgreSQL serves as the persistence backend.
+Apache Polaris acts as the catalog for all Iceberg tables stored in Garage S3. It enables **table versioning** — you can create branches of your data, experiment with transformations, and merge changes back, just like Git. Trino and Spark both connect to Nessie as their Iceberg catalog; PostgreSQL serves as the persistence backend.
 
 ---
 
@@ -86,7 +86,7 @@ Nessie acts as the catalog for all Iceberg tables stored in Garage S3. It enable
 
 <div class="svc-tags"><span class="svc-tag">database</span> <span class="svc-tag">postgresql</span> <span class="svc-tag">kubernetes</span> <span class="svc-tag">high-availability</span></div>
 
-CNPG provides a Kubernetes-native PostgreSQL operator with automatic failover, streaming replication, and backup integration. Multiple PgBouncer connection poolers ensure efficient connection management. Serves as the metadata store for Airflow, Superset config, and the Nessie catalog.
+CNPG provides a Kubernetes-native PostgreSQL operator with automatic failover, streaming replication, and backup integration. Multiple PgBouncer connection poolers ensure efficient connection management. Serves as the metadata store for Airflow, Superset config, and the Polaris catalog.
 
 ---
 
@@ -105,7 +105,7 @@ Garage is a lightweight, distributed object storage system. It stores all Iceber
 
 <div class="svc-tags"><span class="svc-tag">batch-processing</span> <span class="svc-tag">big-data</span> <span class="svc-tag">data-pipeline</span> <span class="svc-tag">python</span></div>
 
-Spark runs as on-demand jobs via the SparkOperator. Airflow DAGs submit `SparkApplication` resources for heavy batch processing. The Spark S3A connector writes Iceberg-formatted output directly to Garage, with Nessie managing the catalog metadata.
+Spark runs as on-demand jobs via the SparkOperator. Airflow DAGs submit `SparkApplication` resources for heavy batch processing. The Spark S3A connector writes Iceberg-formatted output directly to Garage, with Polaris managing the catalog metadata.
 
 !!! tip "Custom Helm Chart"
     The [`spark-apps-helm`](../projects/oss-charts.md) chart simplifies deploying SparkApplication resources with shared defaults.

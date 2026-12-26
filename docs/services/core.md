@@ -34,10 +34,10 @@ graph TB
         GPU[Nvidia Device Plugin]:::svc
     end
 
-    ARGOCD -->|"manages"| NETWORKING
-    ARGOCD -->|"manages"| STORAGE
-    ARGOCD -->|"manages"| CLUSTER_OPS
-    ARGOCD -->|"manages"| COMPUTE
+    ARGOCD --> NETWORKING
+    ARGOCD --> STORAGE
+    ARGOCD --> CLUSTER_OPS
+    ARGOCD --> COMPUTE
     TRAEFIK --> EDNS
     LONGHORN --> SNAPSHOT
 ```

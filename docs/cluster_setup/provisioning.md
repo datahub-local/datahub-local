@@ -143,11 +143,9 @@ flowchart LR
     ArgoCD -->|"sync 1"| Secrets
     ArgoCD -->|"sync 2 — after secrets healthy"| Core
     ArgoCD -->|"sync 3 — after core healthy"| AI
-    ArgoCD -->|"sync 4 — after AI/core healthy"| AI
 
     Secrets["datahub-local-secrets\n───────────────\nDB passwords\nAPI keys\nTLS certs\nOAuth credentials"]
     Core["datahub-local-core\n───────────────\nTraefik · cert-manager\nLonghorn · Prometheus\nLoki · Trino · Airflow\nRedpanda · Superset …"]
-    AI["datahub-local-ai\n───────────────\nMCP · Sympozium\nAirflow · dbt · dlt"]
     AI["datahub-local-ai\n───────────────\nn8n · Airflow\ndbt · dlt · Sympozium · MCP"]
 ```
 
