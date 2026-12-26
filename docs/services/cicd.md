@@ -32,14 +32,8 @@ flowchart TB
 
     RENOVATE -->|"auto PRs on schedule"| REPOS
 
-    BOOTSTRAP --> GHA
-    CORE --> GHA
-    AI --> GHA
-    DOCS --> GHA
-
-    GHA -->|"ansible-lint · syntax check"| BOOTSTRAP
-    GHA -->|"helm lint · schema validate"| CORE
-    GHA -->|"mkdocs build · gh-deploy"| DOCS
+    REPOS -->|"pull requests and merges"| GHA
+    GHA -->|"checks · mkdocs build · gh-deploy"| DOCS
 
     CORE -->|"watches HEAD"| ARGOCD
     SECRETS -->|"watches HEAD"| ARGOCD

@@ -90,6 +90,25 @@
       rect.setAttribute("rx", "4");
       rect.setAttribute("ry", "4");
     });
+
+    var svgRect = svg.getBoundingClientRect();
+    var svgScale = svgRect.width && svg.viewBox.baseVal.width
+      ? svg.viewBox.baseVal.width / svgRect.width
+      : 1;
+    svg.querySelectorAll(".cluster-label").forEach(function (label) {
+      var fo = label.querySelector("foreignObject");
+      var content = fo && (fo.querySelector(".nodeLabel") || fo.querySelector("p") || fo.firstElementChild);
+      if (!fo || !content) return;
+      var measured = Math.ceil(content.getBoundingClientRect().width * svgScale) + 2;
+      var oldWidth = parseFloat(fo.getAttribute("width")) || 0;
+      if (measured <= oldWidth + 1) return;
+      fo.setAttribute("width", String(measured));
+      var match = /translate\(([-\d.]+)[,\s]+([-\d.]+)\)/.exec(label.getAttribute("transform") || "");
+      if (match) {
+        var nextX = parseFloat(match[1]) - (measured - oldWidth) / 2;
+        label.setAttribute("transform", "translate(" + nextX + ", " + match[2] + ")");
+      }
+    });
   }
 
   function collectAnimations(svg) {

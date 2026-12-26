@@ -2815,9 +2815,12 @@
   margin: 0 !important;
 }
 
+.mermaid-motion foreignObject {
+  overflow: visible;
+}
+
 .mermaid-motion .label foreignObject {
   line-height: normal;
-  overflow: visible;
 }
 
 .mermaid-motion .edgePaths .path,
