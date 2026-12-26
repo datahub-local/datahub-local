@@ -1,11 +1,5 @@
 <svg viewBox="0 0 200 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DataHub.local">
-  <defs>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;display=swap');
-    </style>
-  </defs>
-
-  <!-- Icon centered: 100×100 at x=50 -->
+<!-- Icon centered: 100×100 at x=50 -->
   <g transform="translate(50, 4)">
     <polygon
       points="50,12 88,38 88,88 12,88 12,38"

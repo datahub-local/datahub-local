@@ -11,7 +11,7 @@
     return;
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-viewer]"), function (root) {
+  function mountViewer(root) {
     if (root.dataset.viewerMounted === "true") {
       return;
     }
@@ -31,5 +31,30 @@
         fallback.textContent = root.dataset.fallback || "The 3D scene could not load.";
         root.replaceChildren(fallback);
       });
+  }
+
+  var roots = Array.prototype.slice.call(document.querySelectorAll("[data-viewer]"));
+  if (roots.length === 0) {
+    return;
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    roots.forEach(mountViewer);
+    return;
+  }
+
+  // Defer the Three.js download until the viewer is close to the viewport.
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) {
+        return;
+      }
+      observer.unobserve(entry.target);
+      mountViewer(entry.target);
+    });
+  }, { rootMargin: "400px 0px" });
+
+  roots.forEach(function (root) {
+    observer.observe(root);
   });
 })();

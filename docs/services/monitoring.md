@@ -100,7 +100,7 @@ appropriate channel.
 
 <div class="svc-tags"><span class="svc-tag">monitoring</span> <span class="svc-tag">metrics</span> <span class="svc-tag">alerting</span> <span class="svc-tag">time-series</span></div>
 
-Prometheus runs as one replica in `monitoring` and scrapes node-exporter on all 7 nodes, kube-state-metrics, Kubernetes control-plane targets, and application exporters. The live cluster currently has 20 `ServiceMonitor` resources. AlertManager routes firing alerts through configurable receivers, and targets are discovered via `ServiceMonitor` resources.
+Prometheus runs as one replica in `monitoring` and scrapes node-exporter on all {{ platform.nodes }} nodes, kube-state-metrics, Kubernetes control-plane targets, and application exporters. The live cluster currently has {{ platform.monitoring_targets }} `ServiceMonitor` resources. AlertManager routes firing alerts through configurable receivers, and targets are discovered via `ServiceMonitor` resources.
 
 **Custom exporters running:**
 

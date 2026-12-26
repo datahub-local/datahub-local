@@ -1,7 +1,7 @@
 # Projects
 
 The platform is not the point. What it produces is. This catalogue lists the
-fifteen use cases built on DataHub.local across four areas. Every card opens a
+{{ platform.projects }} use cases built on DataHub.local across four areas. Every card opens a
 full case study with the problem, approach, technologies, outcome, and source.
 
 ---

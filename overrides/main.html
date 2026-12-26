@@ -6,7 +6,30 @@
 #}
 {% block extrahead %}
   {{ super() }}
+  {% set page_title = config.site_name if (page and page.is_homepage) else (page.title ~ " | " ~ config.site_name if page and page.title else config.site_name) %}
+  {% set page_description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  {% set page_url = (config.site_url or '') ~ (page.url if page and page.url else '') %}
+  {% set social_image = (config.site_url or '') ~ 'assets/img/og-image.jpg' %}
+  <meta name="theme-color" content="#0E1116">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ social_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The DataHub.local cluster, a seven-node mini-PC rack in a dark studio setting">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:image" content="{{ social_image }}">
+  <meta name="twitter:image:alt" content="The DataHub.local cluster, a seven-node mini-PC rack in a dark studio setting">
+  <link rel="preload" href="{{ 'assets/fonts/space-grotesk-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'assets/fonts/jetbrains-mono-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   {% if page and page.is_homepage %}
+    <link rel="preload" href="{{ 'assets/img/homelab_20260920_ai.webp' | url }}" as="image" type="image/webp" fetchpriority="high">
     <script>document.documentElement.classList.add("home-dark");</script>
   {% endif %}
 {% endblock %}

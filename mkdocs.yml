@@ -13,9 +13,8 @@ theme:
   custom_dir: overrides
   logo: assets/img/logo-icon.svg
   favicon: assets/img/favicon.png
-  font:
-    text: Space Grotesk
-    code: JetBrains Mono
+  # Fonts are self-hosted in docs/assets/fonts and declared in extra.css.
+  font: false
   palette:
     - scheme: slate
       primary: custom
@@ -71,6 +70,7 @@ plugins:
   - glightbox
 
 extra_css:
+  - stylesheets/tokens.css
   - stylesheets/viewer.css
   - stylesheets/extra.css
 
@@ -80,6 +80,17 @@ extra_javascript:
 
 extra:
   personal_site_url: https://alvsanand.com
+  platform:
+    projects: 15
+    featured_projects: 6
+    nodes: 7
+    architectures: 2
+    services: "25+"
+    cores: 52
+    memory_gb: 140
+    storage_tiers: 3
+    monitoring_targets: 20
+    repositories: 15
 
 nav:
   - Home: index.md

@@ -20,7 +20,7 @@
 }
 
 .viewer-canvas:focus-visible {
-  outline: 2px solid var(--viewer-accent, #A3CF7A);
+  outline: 2px solid var(--viewer-accent, var(--dh-moss-light));
   outline-offset: -4px;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .viewer-line {
-  stroke: var(--viewer-line, rgba(163, 207, 122, 0.36));
+  stroke: var(--viewer-line, var(--border));
   stroke-width: 1;
   opacity: 0;
   transition: opacity 0.18s ease;
@@ -67,7 +67,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--viewer-accent, #A3CF7A);
+  background: var(--viewer-accent, var(--dh-moss-light));
   box-shadow: 0 0 0 3px var(--viewer-accent-soft, rgba(163, 207, 122, 0.16));
   opacity: 0;
   transition: opacity 0.18s ease, background-color 0.18s ease;
@@ -80,7 +80,7 @@
   border-radius: 99rem;
   border: 1px solid var(--viewer-line, rgba(127, 175, 90, 0.34));
   background: var(--viewer-surface, rgba(14, 17, 22, 0.82));
-  color: var(--viewer-text, #F4F2EC);
+  color: var(--viewer-text, var(--dh-cream));
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -97,13 +97,13 @@
 }
 
 .viewer-label.is-active .viewer-label__text {
-  background: var(--viewer-accent, #A3CF7A);
-  border-color: var(--viewer-accent, #A3CF7A);
-  color: var(--viewer-on-accent, #0E1116);
+  background: var(--viewer-accent, var(--dh-moss-light));
+  border-color: var(--viewer-accent, var(--dh-moss-light));
+  color: var(--viewer-on-accent, var(--dh-ink));
 }
 
 .viewer-label.is-active .viewer-label__dot {
-  background: var(--viewer-text, #F4F2EC);
+  background: var(--viewer-text, var(--dh-cream));
   box-shadow: 0 0 0 3px var(--viewer-accent-soft, rgba(163, 207, 122, 0.16));
 }
 
