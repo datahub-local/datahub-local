@@ -6,7 +6,7 @@ spend digest, described by method, schema, and aggregate outcomes only.
 <p class="project-meta" markdown="span">
   <span class="meta-pill meta-pill--area">Data &amp; Analytics</span>
   <span class="meta-pill meta-pill--privacy">No personal data</span>
-  <a class="meta-pill meta-pill--github" href="https://github.com/datahub-local/datahub-local-workflows">:fontawesome-brands-github: datahub-local-workflows</a>
+  <a class="meta-pill meta-pill--github" href="https://github.com/datahub-local/datahub-local-ai">:fontawesome-brands-github: datahub-local-ai</a>
 </p>
 
 <figure markdown="span">

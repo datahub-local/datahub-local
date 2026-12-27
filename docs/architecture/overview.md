@@ -127,12 +127,12 @@ High-level view of the cluster: how nodes, networking, and storage components re
 
 ```mermaid
 graph TB
-    classDef internet fill:#1A237E,color:#fff,stroke:#3F51B5,stroke-width:2px
-    classDef control fill:#1565C0,color:#fff,stroke:#42A5F5,stroke-width:2px
-    classDef armWorker fill:#2E7D32,color:#fff,stroke:#66BB6A,stroke-width:2px
-    classDef amdWorker fill:#4527A0,color:#fff,stroke:#9575CD,stroke-width:2px
-    classDef network fill:#00695C,color:#fff,stroke:#26C6DA,stroke-width:2px
-    classDef storage fill:#E65100,color:#fff,stroke:#FFA726,stroke-width:2px
+    classDef internet fill:#0E1116,color:#F4F2EC,stroke:#7FAF5A,stroke-width:2px
+    classDef control fill:#5E8A3F,color:#F4F2EC,stroke:#A3CF7A,stroke-width:2px
+    classDef armWorker fill:#3D5C28,color:#F4F2EC,stroke:#7FAF5A,stroke-width:2px
+    classDef amdWorker fill:#243A17,color:#F4F2EC,stroke:#A3CF7A,stroke-width:2px
+    classDef network fill:#121914,color:#F4F2EC,stroke:#7FAF5A,stroke-width:2px
+    classDef storage fill:#2F4A1F,color:#F4F2EC,stroke:#C7D9B4,stroke-width:2px
 
     subgraph INTERNET["Internet"]
         DNS["🌍 External DNS"]:::internet
@@ -187,10 +187,10 @@ The cluster is a **heterogeneous mix of ARM64 and AMD64** machines — an Orange
 
 ```mermaid
 graph TB
-    classDef control fill:#1565C0,color:#fff,stroke:#42A5F5,stroke-width:2px
-    classDef armNode fill:#2E7D32,color:#fff,stroke:#66BB6A,stroke-width:2px
-    classDef amdNode fill:#4527A0,color:#fff,stroke:#9575CD,stroke-width:2px
-    classDef netNode fill:#00695C,color:#fff,stroke:#26C6DA,stroke-width:2px
+    classDef control fill:#5E8A3F,color:#F4F2EC,stroke:#A3CF7A,stroke-width:2px
+    classDef armNode fill:#3D5C28,color:#F4F2EC,stroke:#7FAF5A,stroke-width:2px
+    classDef amdNode fill:#243A17,color:#F4F2EC,stroke:#A3CF7A,stroke-width:2px
+    classDef netNode fill:#121914,color:#F4F2EC,stroke:#7FAF5A,stroke-width:2px
 
     UPS["⚡ CyberPower UPS\nPower Protection"]:::netNode
     SW["🌐 HORACO 2.5GbE\nManaged Switch"]:::netNode

@@ -8,7 +8,7 @@ The CI/CD layer enforces quality gates on every change, keeps all dependencies u
 
 ```mermaid
 flowchart TB
-    classDef repo fill:#1e2b1c,color:#A3CF7A,stroke:#5E8A3F,stroke-width:1px
+    classDef repo fill:#121914,color:#A3CF7A,stroke:#5E8A3F,stroke-width:1px
     classDef auto fill:#5E8A3F,color:#F4F2EC,stroke:#A3CF7A,stroke-width:2px
     classDef deploy fill:#3d5c28,color:#F4F2EC,stroke:#7FAF5A,stroke-width:2px
 

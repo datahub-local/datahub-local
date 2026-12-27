@@ -75,7 +75,7 @@ Multi-model gateway used as overflow and fallback when Gemini free-tier limits a
 
 <div class="svc-tags"><span class="svc-tag">ai-agents</span> <span class="svc-tag">automation</span> <span class="svc-tag">llm</span> <span class="svc-tag">workflows</span></div>
 
-n8n hosts all AI agent workflows, combining AI nodes (AI Agent, OpenAI → Gemini/OpenRouter, LangChain, embeddings, vector stores) with real-world integrations. Workflows are stored in [datahub-local-workflows/n8n/](https://github.com/datahub-local/datahub-local-workflows).
+n8n hosts all AI agent workflows, combining AI nodes (AI Agent, OpenAI → Gemini/OpenRouter, LangChain, embeddings, vector stores) with real-world integrations. Workflows are stored in [datahub-local-ai/agents/n8n/](https://github.com/datahub-local/datahub-local-ai/tree/main/agents/n8n).
 
 **Example workflows:**
 

@@ -90,7 +90,7 @@ ArgoCD is the engine of the GitOps pipeline. It watches `datahub-local-secrets`,
 
 ```mermaid
 flowchart LR
-    classDef git fill:#1e2b1c,color:#A3CF7A,stroke:#5E8A3F,stroke-width:2px
+    classDef git fill:#121914,color:#A3CF7A,stroke:#5E8A3F,stroke-width:2px
     classDef argo fill:#5E8A3F,color:#F4F2EC,stroke:#A3CF7A,stroke-width:2px
     classDef k8s fill:#3d5c28,color:#F4F2EC,stroke:#7FAF5A,stroke-width:2px
 
@@ -112,7 +112,7 @@ flowchart LR
 
 <div class="svc-tags"><span class="svc-tag">automation</span> <span class="svc-tag">workflows</span> <span class="svc-tag">low-code</span> <span class="svc-tag">integration</span></div>
 
-n8n is a self-hosted alternative to Zapier/Make. Workflow definitions are stored in [datahub-local-workflows/n8n/](https://github.com/datahub-local/datahub-local-workflows). Components: main app, worker, webhook server, Redis queue, and PostgreSQL for metadata.
+n8n is a self-hosted alternative to Zapier/Make. Workflow definitions are stored in [datahub-local-ai/agents/n8n/](https://github.com/datahub-local/datahub-local-ai/tree/main/agents/n8n). Components: main app, worker, webhook server, Redis queue, and PostgreSQL for metadata.
 
 **Core use cases:**
 

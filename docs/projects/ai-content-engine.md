@@ -6,7 +6,7 @@ platform events into notifications, without a SaaS automation bill.
 <p class="project-meta" markdown="span">
   <span class="meta-pill meta-pill--area">AI &amp; Agents</span>
   <span class="meta-pill meta-pill--status">Running</span>
-  <a class="meta-pill meta-pill--github" href="https://github.com/datahub-local/datahub-local-workflows">:fontawesome-brands-github: datahub-local-workflows</a>
+  <a class="meta-pill meta-pill--github" href="https://github.com/datahub-local/datahub-local-ai">:fontawesome-brands-github: datahub-local-ai</a>
 </p>
 
 <figure markdown="span">
@@ -48,7 +48,7 @@ through the same GitOps path as services.
   and PostgreSQL metadata all run on the cluster rather than in a vendor account.
 - **AI nodes** connect to cloud models, using the Gemini free tier with
   OpenRouter as budget-capped overflow for high-volume, low-sensitivity text.
-- **Workflow definitions are versioned** in `datahub-local-workflows` and synced
+- **Workflow definitions are versioned** in `datahub-local-ai` and synced
   through Git, so a change is reviewed and reversible.
 - Example workflows include **LinkedIn professional visibility** (drafting a
   post from a new release or docs change), **AI diagram generation** (turning a
@@ -60,7 +60,7 @@ through the same GitOps path as services.
 - **n8n** with queue mode, workers, and PostgreSQL
 - **Google Gemini** and **OpenRouter** through OpenAI-compatible endpoints
 - **MCP** and **GitHub** events as triggers
-- **datahub-local-workflows** for versioned definitions
+- **datahub-local-ai** for versioned definitions
 
 ## Authored video
 
