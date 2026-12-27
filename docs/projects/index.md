@@ -14,8 +14,8 @@ full case study with the problem, approach, technologies, outcome, and source.
 
     :material-database: **[Lakehouse core stack](lakehouse-core.md)**
 
-    Ingestion, Iceberg storage in Garage, a Polaris catalog, Trino federation,
-    dbt transformations, and Superset dashboards.
+    S3 and Kafka sources, dbt transformations into Trino tables, Iceberg
+    storage in Garage, a Polaris catalog, and Superset dashboards.
 
 - ![A precision lens aligning several thin light beams onto one plane](../assets/img/showcase/data-analytics/semantic-layer-cover.webp)
 
@@ -28,15 +28,15 @@ full case study with the problem, approach, technologies, outcome, and source.
 
     :material-cart: **[Bodega shopping analytics](bodega.md)**
 
-    Supermarket invoices turned into a structured Iceberg dataset and a weekly
-    spend digest, described by method and aggregates only.
+    Supermarket invoices landed from S3 or Kafka and turned into dbt-built Trino
+    tables with a weekly spend digest, described by method and aggregates only.
 
 - ![A branching root system with lit inspection nodes, one branch marked](../assets/img/showcase/data-analytics/data-quality-lineage-cover.webp)
 
     :material-check-decagram: **[Data quality & lineage](data-quality-lineage.md)**
 
-    dbt tests, explicit model lineage, and Iceberg snapshots applied to the
-    lakehouse tables.
+    dbt tests, explicit model lineage, and Iceberg snapshots applied to tables
+    built from S3 and Kafka data.
 
 - ![A sealed frosted-glass ledger box, closed and unmarked](../assets/img/showcase/data-analytics/personal-finance-cover.webp)
 
