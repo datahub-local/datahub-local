@@ -14,20 +14,20 @@ transformation, and visualization, assembled and operated at home.
   ![A wide dark lake surface with a wall of translucent layered strata rising from it](../assets/img/showcase/data-analytics/lakehouse-core-hero.webp){ width="1024" }
 </figure>
 
-<div class="system-flow" role="img" aria-label="System flow: Airflow, then Spark, then Iceberg, then Trino, then Superset.">
+<div class="system-flow" role="img" aria-label="System flow: S3 and Kafka sources, then dbt models, then Polaris catalog, then Trino, then Superset.">
   <p class="system-flow__label">System flow</p>
   <ol class="system-flow__list">
-    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Airflow</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">S3 + Kafka sources</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Spark</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">dbt models</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Iceberg</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Polaris catalog</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
     <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Trino</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
     <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Superset</span></li>
   </ol>
-  <p class="system-flow__note">Polaris catalogs Iceberg tables stored on Garage, and dbt builds marts between Trino and Superset.</p>
+  <p class="system-flow__note">Data lands from S3 or Kafka, dbt builds the tables, and Trino serves them to Superset.</p>
 </div>
 
 ## Problem
@@ -49,36 +49,36 @@ stays small enough to run in a home rack.
 The stack is built in layers, each with a single responsibility and a stable
 interface to the next.
 
-- **Ingestion and orchestration**: **Apache Airflow** schedules DAGs that pull
-  from APIs and submit batch work, while **Spark** runs heavier transformations
-  as on-demand jobs.
+- **Sources and landing**: data lands in **Garage S3** as files or arrives on
+  **Redpanda** Kafka topics, ready for transformation.
 - **Storage**: **Garage** provides S3-compatible object storage, and lakehouse
-  data is written as **Iceberg** tables so schema and snapshots are managed
-  rather than treated as files.
-- **Catalog**: **Apache Polaris** tracks the Iceberg tables and their versions,
-  giving Trino and Spark a shared, consistent view.
-- **Query**: **Trino** federates across the lakehouse and relational data, so a
-  single SQL query can join Iceberg and PostgreSQL tables without moving data.
-- **Transformation**: **dbt** models build staging and mart layers on top of the
-  raw tables, while **dlt** handles ingestion and reverse-ETL around the edges.
+  table data is stored as **Iceberg** so schema and snapshots are managed rather
+  than treated as files.
+- **Catalog**: **Apache Polaris** tracks the lakehouse tables and their versions
+  through Trino's Iceberg catalog, giving Trino a consistent view.
+- **Transformation**: **dbt** models and tests build staging and mart tables in
+  **Trino** from the landed S3 and Kafka data.
+- **Query**: **Trino** serves the tables and federates across relational data, so
+  a single SQL query can join lakehouse and PostgreSQL tables without moving
+  data.
 - **Serving**: **Apache Superset** provides dashboards and SQL Lab over Trino,
   and **CloudNative PostgreSQL** backs the metadata-heavy services.
 
 ## Technologies
 
-- **Apache Airflow** and **Apache Spark** for orchestration and batch processing
 - **Garage S3**, **Iceberg**, and **Apache Polaris** for storage and catalog
-- **Trino** for federated SQL
-- **dbt** and **dlt** for transformation and ingestion
+- **S3** files and **Kafka** topics through **Redpanda** as data sources
+- **dbt** for transformation models and tests
+- **Trino** for SQL and federated queries
 - **Apache Superset**, **CloudNative PostgreSQL**, and **Valkey** for serving and backing services
 
 ## Outcome
 
 The lakehouse is the foundation the other data projects build on. Pipelines can
-land raw data, transform it with tested, versioned models, and expose it to BI
-and to agents through the same SQL surface, all on hardware owned outright. It
-is the clearest expression of the site's claim: an enterprise data platform is a
-set of practices, not a vendor.
+land raw data from S3 or Kafka, transform it with tested, versioned dbt models
+into Trino tables, and expose it to BI and to agents through the same SQL
+surface, all on hardware owned outright. It is the clearest expression of the
+site's claim: an enterprise data platform is a set of practices, not a vendor.
 
 ## Further reading
 

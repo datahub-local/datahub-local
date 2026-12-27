@@ -50,7 +50,7 @@ of machines.
 
 - **Heterogeneous by design**: ARM64 boards carry lightweight and multi-arch
   workloads, while x86 mini-PCs, including a dedicated NAS and a GPU worker,
-  handle Spark, Trino, and inference.
+  handle Trino, storage, and inference.
 - **Provisioned as code**: Ansible installs the OS and K3s and seeds ArgoCD.
   After that first run, Git is the only interface to the cluster.
 - **Delivered via GitOps**: ArgoCD reconciles one Application per namespace,

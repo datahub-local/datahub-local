@@ -52,8 +52,8 @@ with ArgoCD reconciling the cluster against Git.
 - **Core layer**: Helmfile ApplicationSets expand into one ArgoCD Application
   per namespace, using server-side apply to avoid Helm field-ownership
   conflicts, with automated sync on `HEAD`.
-- **AI layer**: workflows, DAGs, dbt and dlt projects, MCP servers, and agent
-  ensembles deploy through the same path.
+- **AI layer**: workflows, dbt projects, MCP servers, and agent ensembles deploy
+  through the same path.
 - **Quality gates**: GitHub Actions run lint, tests, and dry-runs per repository
   type, while **Renovate** opens version-bump pull requests on a schedule and
   AI-assisted, versioned development workflows keep changes reviewed.

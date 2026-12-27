@@ -15,20 +15,20 @@ spend digest, described by method, schema, and aggregate outcomes only.
 
 <p class="project-meta__note">Method, schema, and aggregates only; no shopping rows are published.</p>
 
-<div class="system-flow" role="img" aria-label="System flow: Invoices, then Airflow + OCR, then Iceberg, then dbt marts, then n8n digest.">
+<div class="system-flow" role="img" aria-label="System flow: Invoices + OCR, then S3 + Kafka, then dbt models, then Trino tables, then n8n digest.">
   <p class="system-flow__label">System flow</p>
   <ol class="system-flow__list">
-    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Invoices</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Invoices + OCR</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Airflow + OCR</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">S3 + Kafka</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Iceberg</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">dbt models</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">dbt marts</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Trino tables</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
     <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">n8n digest</span></li>
   </ol>
-  <p class="system-flow__note">Invoices and receipts arrive through Airflow and OCR; only aggregate dbt marts reach n8n.</p>
+  <p class="system-flow__note">Invoices and receipts land from S3 or Kafka, dbt builds the Trino tables, and only aggregate marts reach n8n.</p>
 </div>
 
 ## Problem
@@ -46,13 +46,16 @@ unstructured, personal documents without ever publishing the underlying rows.
 The pipeline treats invoices as an ingestion problem and keeps a strict line
 between raw personal data and published output.
 
-- **Ingestion**: invoices are fetched from supermarket email accounts, and
-  receipts photographed into Google Photos are extracted with OCR.
-- **Parsing**: line items are normalized into a structured schema of store,
-  product, category, quantity, unit price, line total, and purchase date.
-- **Storage**: parsed rows land in **Iceberg** tables on the lakehouse, with
-  history retained through the catalog.
-- **Transformation**: **dbt** models aggregate spend by category, product, and
+- **Sources**: invoices are fetched from supermarket email accounts, and
+  receipts photographed into Google Photos are extracted with OCR. Parsed
+  invoices land in **Garage S3** or arrive on a **Kafka** topic.
+- **Transformation**: **dbt** models parse and normalize line items into a
+  structured schema of store, product, category, quantity, unit price, line
+  total, and purchase date.
+- **Storage**: the landed data and resulting tables live on **Garage S3**, with
+  **Iceberg** table data catalogued by **Apache Polaris** and exposed through
+  **Trino**.
+- **Modelling**: **dbt** models aggregate spend by category, product, and
   store over time, and compute period-over-period changes.
 - **Delivery**: **n8n** queries the marts through Trino and sends a weekly
   digest highlighting current spend, the products whose price rose most, and
@@ -63,9 +66,10 @@ images, and line-item rows stay private.
 
 ## Technologies
 
-- **Apache Airflow** for scheduled ingestion and OCR
-- **Iceberg on Garage S3** as the storage layer
-- **dbt** for aggregation models and tests
+- **Gmail fetch and OCR** for capturing invoices and receipts
+- **S3** and **Kafka** through **Redpanda** as data sources
+- **Garage S3**, **Iceberg**, and **Apache Polaris** for storage and catalog
+- **dbt** for normalization, aggregation models, and tests
 - **Trino** for the query surface used by delivery
 - **n8n** for the weekly digest and notifications
 

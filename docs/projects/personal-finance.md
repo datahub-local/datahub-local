@@ -16,20 +16,20 @@ published.
 
 <p class="project-meta__note">Method, schema, and aggregates only; no transactions or balances are published.</p>
 
-<div class="system-flow" role="img" aria-label="System flow: Drive sync, then dlt, then Iceberg, then dbt, then Trino + Superset.">
+<div class="system-flow" role="img" aria-label="System flow: Drive sync, then Garage S3, then dbt models, then Trino tables, then Trino + Superset.">
   <p class="system-flow__label">System flow</p>
   <ol class="system-flow__list">
     <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">Drive sync</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">dlt</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Garage S3</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Iceberg</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">dbt models</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">dbt</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Trino tables</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
     <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Trino + Superset</span></li>
   </ol>
-  <p class="system-flow__note">A Google Drive gateway lands documents in Garage, and dlt normalizes them into Iceberg tables.</p>
+  <p class="system-flow__note">A Google Drive gateway lands documents in Garage S3, and dbt transforms them into Trino tables.</p>
 </div>
 
 ## Problem
@@ -49,17 +49,17 @@ transaction is ever published.
 The pipeline treats personal documents as another data source and applies the
 same lakehouse discipline used for the platform's workloads.
 
-- **Ingestion**: a gateway syncs files from personal Google Drive into object
-  storage, alongside exported statement files.
-- **Normalization**: **dlt** loads the raw files, and a schema standardizes
-  dates, descriptions, amounts, categories, and accounts while preserving a link
-  back to the source document.
-- **Storage**: normalized records are stored as **Iceberg** tables, with the
-  catalog retaining history.
-- **Modelling**: **dbt** models build categories, monthly aggregates, and
+- **Sources**: a gateway syncs files from personal Google Drive into Garage S3
+  object storage, alongside exported statement files.
+- **Transformation**: **dbt** models parse and normalize the landed files,
+  standardizing dates, descriptions, amounts, categories, and accounts while
+  preserving a link back to the source document.
+- **Storage**: the files and resulting tables live on **Garage S3**, with
+  **Iceberg** table data catalogued by **Apache Polaris** so history is retained.
+- **Modelling**: **dbt** builds categories, monthly aggregates, and
   period-over-period comparisons on top of the transaction grain.
 - **Access**: **Trino** and **Superset** provide SQL and dashboards over the
-  aggregates, while the raw grain stays behind the privacy boundary.
+  Trino tables, while the raw grain stays behind the privacy boundary.
 
 As with [Bodega](bodega.md), the published artifacts describe the method and the
 schema. No transactions, balances, or account details appear on this site or in
@@ -67,10 +67,10 @@ its assets.
 
 ## Technologies
 
-- **S3-GDrive gateway** for getting personal documents into object storage
-- **dlt** for ingestion and normalization
-- **Iceberg on Garage S3** for storage
-- **dbt** for modeled aggregates and tests
+- **S3-GDrive gateway** for getting personal documents into Garage S3
+- **Garage S3** for source landing and **Iceberg** table storage
+- **Apache Polaris** for the table catalog
+- **dbt** for ingestion normalization, modeled aggregates, and tests
 - **Trino** and **Apache Superset** for the query and dashboard surface
 
 ## Outcome

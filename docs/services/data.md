@@ -1,6 +1,6 @@
 # Data Services
 
-The data stack is the heart of DataHub.local. It provides a complete, end-to-end data platform: ingestion, streaming, storage, transformation, querying, and visualization — all running on the homelab cluster.
+The data stack is the heart of DataHub.local. It provides a complete, end-to-end data platform: data lands from S3 or Kafka, dbt builds the tables, Trino serves them, and Superset visualizes them. All of it runs on the homelab cluster.
 
 ---
 
@@ -8,14 +8,17 @@ The data stack is the heart of DataHub.local. It provides a complete, end-to-end
 
 ```mermaid
 flowchart LR
-    subgraph Ingestion
-        Airflow["Apache Airflow\n(Orchestration)"]
-        Spark["Apache Spark\n(Batch Processing)"]
-        Redpanda["Redpanda\n(Event Streaming)"]
+    subgraph Sources
+        S3["Garage S3\n(Raw files)"]
+        Kafka["Redpanda\n(Kafka topics)"]
+    end
+
+    subgraph Transformation
+        dbt["dbt\n(Models and tests)"]
     end
 
     subgraph Storage
-        Garage["Garage S3\n(Object Store / Data Lake)"]
+        Garage["Garage S3\n(Iceberg table data)"]
         PG["PostgreSQL\n(Relational DB)"]
         Polaris["Apache Polaris\n(Iceberg Catalog)"]
         Valkey["Valkey\n(In-Memory Cache)"]
@@ -26,16 +29,13 @@ flowchart LR
         Superset["Apache Superset\n(Dashboards)"]
     end
 
-    Airflow -->|"trigger"| Spark
-    Airflow -->|"trigger"| Redpanda
-    Spark -->|"write"| Garage
-    Redpanda -->|"consume"| Spark
-    Garage -->|"Iceberg tables"| Polaris
+    S3 -->|"raw data"| dbt
+    Kafka -->|"topics"| dbt
+    dbt -->|"builds tables"| Trino
     Polaris -->|"catalog"| Trino
-    Garage -->|"query"| Trino
+    Garage -->|"table data"| Trino
     PG -->|"query"| Trino
     Trino -->|"SQL results"| Superset
-    Airflow -->|"metadata"| PG
 ```
 
 ---
@@ -44,9 +44,17 @@ flowchart LR
 
 ### :material-source-branch: [Apache Airflow](https://airflow.apache.org/)
 
-<div class="svc-tags"><span class="svc-tag">orchestration</span> <span class="svc-tag">data-pipeline</span> <span class="svc-tag">python</span> <span class="svc-tag">scheduling</span></div>
+<div class="svc-tags"><span class="svc-tag">scheduling</span> <span class="svc-tag">batch-jobs</span> <span class="svc-tag">python</span> <span class="svc-tag">kubernetes</span></div>
 
-Airflow is the orchestration backbone. All data pipeline schedules — ETL jobs, Spark submissions, API pulls — are defined as DAGs in Python and synced via GitSync from the [datahub-local-ai](https://github.com/datahub-local/datahub-local-ai) repository. Components: API server, DAG processor, scheduler, triggerer, worker, and a CloudNative PostgreSQL backend.
+Airflow runs scheduled jobs in the data namespace. DAGs are defined in Python and synced via GitSync from the [datahub-local-ai](https://github.com/datahub-local/datahub-local-ai) repository. Components: API server, DAG processor, scheduler, triggerer, worker, and a CloudNative PostgreSQL backend. Lakehouse tables are built by dbt and served through Trino.
+
+---
+
+### :material-wrench: [dbt](https://www.getdbt.com/)
+
+<div class="svc-tags"><span class="svc-tag">transformation</span> <span class="svc-tag">dbt</span> <span class="svc-tag">modeling</span> <span class="svc-tag">testing</span></div>
+
+dbt builds the lakehouse tables. Data lands in Garage S3 or arrives on Redpanda Kafka topics, and dbt models transform it into Trino tables. Models and tests live in the [datahub-local-ai](https://github.com/datahub-local/datahub-local-ai) repository under `workflows/dbt`; dbt connects to Trino, which uses Apache Polaris as its Iceberg catalog.
 
 ---
 
@@ -54,7 +62,7 @@ Airflow is the orchestration backbone. All data pipeline schedules — ETL jobs,
 
 <div class="svc-tags"><span class="svc-tag">analytics</span> <span class="svc-tag">sql</span> <span class="svc-tag">data-lakehouse</span> <span class="svc-tag">federated-query</span></div>
 
-Trino is the query layer of the data lakehouse. It federates queries across all data sources — no ETL needed to join a PostgreSQL table with an Iceberg table stored in Garage S3. Connectors: Iceberg (via Polaris), PostgreSQL, Hive, and S3. Used for ad-hoc analytics and as the backend for Superset dashboards.
+Trino is the query surface of the data lakehouse. dbt builds the tables it serves, and Trino federates queries across Iceberg tables stored in Garage S3 and relational PostgreSQL tables without moving data. Connectors: Iceberg (via Polaris), PostgreSQL, Hive, and S3. Used for ad-hoc analytics and as the backend for Superset dashboards.
 
 ---
 
@@ -70,7 +78,7 @@ Superset provides a self-hosted alternative to Tableau or Looker. Charts, dashbo
 
 <div class="svc-tags"><span class="svc-tag">streaming</span> <span class="svc-tag">kafka</span> <span class="svc-tag">event-driven</span> <span class="svc-tag">messaging</span></div>
 
-Redpanda replaces Kafka with a leaner, faster, single-binary implementation. Used for streaming events between services, ingesting data in real time, and as the backbone for any streaming pipeline. The included Console UI makes it easy to inspect topics and consumer groups. Deployed as a 3-broker cluster.
+Redpanda replaces Kafka with a leaner, faster, single-binary implementation. Used for streaming events between services, ingesting data in real time, and landing data on Kafka topics that dbt transforms into Trino tables. The included Console UI makes it easy to inspect topics and consumer groups. Deployed as a 3-broker cluster.
 
 ---
 
@@ -78,7 +86,7 @@ Redpanda replaces Kafka with a leaner, faster, single-binary implementation. Use
 
 <div class="svc-tags"><span class="svc-tag">data-catalog</span> <span class="svc-tag">iceberg</span> <span class="svc-tag">versioning</span> <span class="svc-tag">lakehouse</span></div>
 
-Apache Polaris acts as the catalog for all Iceberg tables stored in Garage S3. It enables **table versioning** — you can create branches of your data, experiment with transformations, and merge changes back, just like Git. Trino and Spark both connect to Nessie as their Iceberg catalog; PostgreSQL serves as the persistence backend.
+Apache Polaris acts as the catalog for the Iceberg tables stored in Garage S3. Iceberg snapshots keep table versions, and Trino connects to Polaris as its Iceberg catalog. PostgreSQL serves as the persistence backend.
 
 ---
 
@@ -94,7 +102,7 @@ CNPG provides a Kubernetes-native PostgreSQL operator with automatic failover, s
 
 <div class="svc-tags"><span class="svc-tag">object-storage</span> <span class="svc-tag">s3</span> <span class="svc-tag">distributed</span> <span class="svc-tag">data-lake</span></div>
 
-Garage is a lightweight, distributed object storage system. It stores all Iceberg table data, Spark outputs, ML model artifacts, and Velero backups. Compatible with any S3 client — boto3, Spark S3A connector, ArgoCD artifacts, etc. Deployed as a 3-node cluster with a web UI.
+Garage is a lightweight, distributed object storage system. It stores landed source files, all Iceberg table data, ML model artifacts, and Velero backups. Compatible with any S3 client, including boto3, the Trino S3 connector, and ArgoCD artifacts. Deployed as a 3-node cluster with a web UI.
 
 !!! tip "Custom Helm Chart"
     The [`garage-helm`](../projects/oss-charts.md) chart was developed as part of this project and is published open source.
@@ -103,9 +111,9 @@ Garage is a lightweight, distributed object storage system. It stores all Iceber
 
 ### :material-fire: [Apache Spark](https://spark.apache.org/)
 
-<div class="svc-tags"><span class="svc-tag">batch-processing</span> <span class="svc-tag">big-data</span> <span class="svc-tag">data-pipeline</span> <span class="svc-tag">python</span></div>
+<div class="svc-tags"><span class="svc-tag">batch-processing</span> <span class="svc-tag">big-data</span> <span class="svc-tag">kubernetes</span> <span class="svc-tag">python</span></div>
 
-Spark runs as on-demand jobs via the SparkOperator. Airflow DAGs submit `SparkApplication` resources for heavy batch processing. The Spark S3A connector writes Iceberg-formatted output directly to Garage, with Polaris managing the catalog metadata.
+The Spark Operator runs on-demand `SparkApplication` jobs in the data namespace. It is available for workloads that need Spark; lakehouse tables are built by dbt and queried through Trino.
 
 !!! tip "Custom Helm Chart"
     The [`spark-apps-helm`](../projects/oss-charts.md) chart simplifies deploying SparkApplication resources with shared defaults.
@@ -136,4 +144,4 @@ Agents reach it through the `sympozium-firecrawl` MCP bridge in `automation`. Sy
 
 <div class="svc-tags"><span class="svc-tag">integration</span> <span class="svc-tag">google-drive</span> <span class="svc-tag">s3</span> <span class="svc-tag">sync</span></div>
 
-Bridges personal Google Drive storage into the data lake. Syncs files — Google Sheets exports, Drive documents — into Garage S3 so they can be queried via Trino or processed by Airflow DAGs. Enables personal data workflows without manual export steps.
+Bridges personal Google Drive storage into the data lake. Syncs files, including Google Sheets exports and Drive documents, into Garage S3 so they can be queried via Trino or transformed by dbt. Enables personal data workflows without manual export steps.

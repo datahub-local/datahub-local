@@ -13,20 +13,20 @@ trustworthy rather than merely present.
   ![A wide root network under dark soil with pulsing nodes and one glowing branch](../assets/img/showcase/data-analytics/data-quality-lineage-hero.webp){ width="1024" }
 </figure>
 
-<div class="system-flow" role="img" aria-label="System flow: dbt tests, then Lineage DAG, then Iceberg snapshots, then Polaris, then Trino.">
+<div class="system-flow" role="img" aria-label="System flow: S3 and Kafka sources, then dbt tests, then Lineage DAG, then Iceberg snapshots, then Polaris and Trino.">
   <p class="system-flow__label">System flow</p>
   <ol class="system-flow__list">
-    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">dbt tests</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">S3 + Kafka sources</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">Lineage DAG</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">dbt tests</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Iceberg snapshots</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Lineage DAG</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Polaris</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Iceberg snapshots</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Trino</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Polaris + Trino</span></li>
   </ol>
-  <p class="system-flow__note">Tests fail bad models before publish, while snapshots and lineage keep each table history inspectable.</p>
+  <p class="system-flow__note">Data lands from S3 or Kafka and dbt transforms it into Trino tables, while tests fail bad models before publish and snapshots keep each table history inspectable.</p>
 </div>
 
 ## Problem
@@ -44,6 +44,8 @@ assertions on data, and a way to see how a table came to be.
 Quality is enforced at the transformation layer and preserved at the storage
 layer, so checks live where the logic does and history lives where the data does.
 
+- **Source landing**: data lands from **S3** or **Kafka** and **dbt** transforms
+  it into Trino tables.
 - **dbt tests** assert expected properties such as uniqueness, not-null,
   accepted values, and relationships between models. They fail the pipeline when
   a contract breaks rather than publishing a bad mart.
@@ -58,10 +60,10 @@ layer, so checks live where the logic does and history lives where the data does
 ## Technologies
 
 - **dbt** tests and model graph
+- **S3** and **Kafka** as data sources
 - **Iceberg** table snapshots
 - **Apache Polaris** catalog
 - **Trino** for validating and querying results
-- **Apache Airflow** for scheduled runs and failure surfacing
 
 ## Outcome
 
