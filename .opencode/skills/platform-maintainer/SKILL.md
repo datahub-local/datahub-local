@@ -1,9 +1,9 @@
 ---
 name: platform-maintainer
 description: Maintain the platform facts on the site — cluster nodes, hardware classes, roles, and namespace topology — by cross-checking the bootstrap inventory against the live cluster. Use when the user says "maintain platform", "refresh the architecture page", "check the nodes", or runs /maintain-platform.
-allowed-tools: Bash(uv:*), Bash(gh:*), Bash(git:*), Bash(kubectl:*)
+allowed-tools: Bash(uv:*), Bash(gh:*), Bash(kubectl:*)
 license: Apache-2.0
-compatibility: Requires kubectl access to the cluster, the bootstrap inventory, git, and uv with PyYAML.
+compatibility: Requires kubectl access to the cluster, the bootstrap inventory, and uv with PyYAML.
 metadata:
   author: datahub-local
   version: "1.0"
@@ -41,17 +41,18 @@ page as correct in that case.
    - `namespace-missing-from-docs` / `namespace-removed-from-cluster`: update
      the namespace table.
    - `record-cluster-mismatch`: do **not** silently choose a side. Report the
-     mismatch in the PR summary naming both values; correct the site only where
-     the record and the cluster agree.
+     mismatch in the final summary naming both values; correct the site only
+     where the record and the cluster agree.
    - `record-unavailable`: state which facts could not be cross-checked.
 
-3. Publish:
+3. Verify and leave the changes in the working tree:
 
    ```bash
-   uv run python $S/publish.py --domain platform --dry-run
-   uv run python $S/publish.py --domain platform --title "chore(platform): <what>" \
-     --summary-file /tmp/platform-summary.md
+   uv run mkdocs build --strict
    ```
+
+   Do not create a branch, commit, push, or open a pull request unless the user
+   explicitly asks.
 
 ## Rules
 

@@ -8,7 +8,7 @@ repositories, links, project status — change as the organizations change.
 as the cluster changes. Today nothing notices, so the site is only true on the
 day it was written, and keeping it honest depends on a human remembering to
 sweep every page. A recurring, domain-split maintainer that compares the site
-against GitHub and against the running cluster, then opens reviewable PRs,
+against GitHub and against the running cluster, then edits the pages in place,
 removes that chore.
 
 ## What Changes
@@ -30,8 +30,9 @@ removes that chore.
   cluster disagree, the mismatch is itself a finding. The maintainer edits only
   this site repository and *reports* record-versus-cluster drift rather than
   editing the repositories that hold the record.
-- Deliver every change as a **pull request**; the maintainer never pushes to the
-  default branch and never merges. Each domain proposes its own PR.
+- Apply every correction **directly in the working tree** of this site
+  repository. The maintainer leaves changes uncommitted and does not create a
+  branch, push, or open a pull request unless the user explicitly asks.
 - Keep every skill **scheduler-agnostic**, so a Sympozium persona can run any
   domain later without redesign. Scheduling in Sympozium is a **follow-up**.
 
@@ -41,8 +42,8 @@ removes that chore.
 
 - `showcase-maintenance`: the whole-site maintenance contract — the content,
   platform, and service domains; deterministic gathering; the record-versus-
-  cluster cross-check; the safety rules (PR only, no personal data, verifiable
-  facts); and the expected output.
+  cluster cross-check; the safety rules (edit only this site, no personal data,
+  verifiable facts); and the expected output.
 
 ### Modified Capabilities
 

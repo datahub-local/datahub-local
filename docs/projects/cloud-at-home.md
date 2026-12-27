@@ -1,6 +1,6 @@
 # Cloud-at-home on mini-PCs
 
-A seven-node heterogeneous Kubernetes cluster assembled, provisioned, and
+A six-node heterogeneous Kubernetes cluster assembled, provisioned, and
 operated from Git. It is the foundation every other project runs on.
 
 <p class="project-meta" markdown="span">
@@ -11,8 +11,8 @@ operated from Git. It is the foundation every other project runs on.
 </p>
 
 <figure markdown="span">
-  ![The DataHub.local cluster, a seven-node mini-PC rack in a dark studio setting](../assets/img/homelab_20260920_ai.jpg){ width="1024" }
-  <figcaption>The seven-node cluster, from the UPS and network switch to the ARM boards and the GPU node</figcaption>
+  ![The DataHub.local cluster, a six-node mini-PC rack in a dark studio setting](../assets/img/homelab_20260920_ai.jpg){ width="1024" }
+  <figcaption>The six-node cluster, from the UPS and network switch to the ARM boards and the GPU node</figcaption>
 </figure>
 
 <div class="system-flow" role="img" aria-label="System flow: Ansible, then K3s, then ArgoCD, then Services, then Longhorn + Garage + NFS.">
@@ -71,7 +71,7 @@ of machines.
 
 ## Outcome
 
-The result is a seven-node cluster that can be rebuilt from repositories and
+The result is a six-node cluster that can be rebuilt from repositories and
 whose state is continuously monitored. It has survived hardware replacement,
 chart deprecations, and a storage migration, which is exactly the kind of
 operational experience a homelab is for. Everything else in this catalogue runs

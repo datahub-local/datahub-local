@@ -1062,7 +1062,7 @@ html.home-dark .md-content__inner {
   border: 1px solid rgba(127, 175, 90, 0.22);
   background:
     radial-gradient(58% 62% at 40% 38%, rgba(127, 175, 90, 0.16), transparent 72%),
-    linear-gradient(158deg, #151c13 0%, var(--dh-ink) 58%, #080b07 100%);
+    linear-gradient(158deg, #1A2418 0%, var(--dh-ink) 58%, #080b07 100%);
 }
 
 .hw3d__stage:is(:fullscreen, .is-expanded) {
@@ -1427,7 +1427,7 @@ body.hw3d-scroll-lock {
   overflow: hidden;
   border: 1px solid rgba(127, 175, 90, 0.2);
   border-radius: 6px;
-  background: #0a0d09;
+  background: #0A1008;
   text-align: left;
 }
 

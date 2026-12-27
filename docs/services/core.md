@@ -7,7 +7,7 @@ The release that defines these services lives in [`datahub-local-core`](https://
 ```mermaid
 graph TB
     classDef gitops fill:#5E8A3F,color:#F4F2EC,stroke:#A3CF7A,stroke-width:2px
-    classDef svc fill:#1e2b1c,color:#A3CF7A,stroke:#5E8A3F,stroke-width:1px
+    classDef svc fill:#121914,color:#A3CF7A,stroke:#5E8A3F,stroke-width:1px
 
     subgraph GITOPS["🔄 GitOps"]
         ARGOCD[ArgoCD]:::gitops

@@ -12,8 +12,19 @@ it must not recall values the gatherer can fetch.
 from __future__ import annotations
 
 import argparse
+import re
 
 import common as c
+
+_GITHUB_RE = re.compile(r"https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)")
+
+
+def _github_names(text: str) -> set[str]:
+    names = set()
+    for owner, repo in _GITHUB_RE.findall(text or ""):
+        repo = repo.removesuffix(".git")
+        names.add(f"{owner}/{repo}")
+    return names
 
 
 def _gh_repo_list(org: str):
@@ -41,6 +52,7 @@ def gather_content(cfg: dict) -> dict:
     include = set(repos_cfg.get("include", []) or [])
     exclude = set(repos_cfg.get("exclude", []) or [])
     orgs = cfg.get("orgs", []) or []
+    catalog_orgs = set(repos_cfg.get("catalog_orgs", []) or []) or set(orgs)
 
     repos, errors = [], {}
     for org in orgs:
@@ -62,6 +74,8 @@ def gather_content(cfg: dict) -> dict:
             in_scope, reason = False, "fork"
         elif c.org_of(name) not in orgs:
             in_scope, reason = False, "org not listed"
+        elif c.org_of(name) not in catalog_orgs:
+            in_scope, reason = False, "org not catalogued"
         else:
             in_scope = True
         scope.append(
@@ -79,11 +93,15 @@ def gather_content(cfg: dict) -> dict:
         )
 
     release_tracked = set(cfg.get("release_tracked", []) or [])
+    known_names = {r["nameWithOwner"] for r in repos}
+    release_refs = set(include)
+    for org in orgs:
+        for repo in release_tracked:
+            full = f"{org}/{repo}"
+            if full in known_names:
+                release_refs.add(full)
     releases = {}
-    for full in sorted(name for name in include | {f"{o}/{r}" for o in orgs for r in release_tracked}):
-        repo = c.repo_of(full)
-        if repo not in release_tracked and full not in include:
-            continue
+    for full in sorted(release_refs):
         data, err = c.run_json(
             ["gh", "release", "list", "-R", full, "--limit", "5", "--json", "tagName,publishedAt"],
             timeout=45,
@@ -120,12 +138,47 @@ def gather_content(cfg: dict) -> dict:
         "path": str(catalogue_path.relative_to(root)),
         "exists": catalogue_path.exists(),
     }
+    catalogue_sources = []
     if catalogue_path.exists():
-        import re as _re
+        catalogue_sources.append(catalogue_path)
+    catalogue_sources.extend(
+        p
+        for p in sorted((root / "docs" / "projects").glob("*.md"))
+        if p.name != "index.md"
+    )
+    repo_map = root / "docs" / "repositories.md"
+    if repo_map.exists():
+        catalogue_sources.append(repo_map)
+    github_refs = set()
+    for path in catalogue_sources:
+        github_refs |= _github_names(path.read_text(encoding="utf-8", errors="replace"))
+    catalogue["github_refs"] = [
+        f"https://github.com/{name}" for name in sorted(github_refs)
+    ]
 
-        text = catalogue_path.read_text(encoding="utf-8", errors="replace")
-        catalogue["github_refs"] = sorted(
-            set(_re.findall(r"https?://github\.com/[^\s)\"'>]+", text))
+    # Resolve references to repositories that are not in the fetched org lists,
+    # so a renamed repository is reported with its new name and a deleted one is
+    # reported as removed.
+    ref_pages: dict[str, set[str]] = {}
+    for md in sorted((root / "docs").rglob("*.md")):
+        for full in _github_names(md.read_text(encoding="utf-8", errors="replace")):
+            if c.org_of(full) in orgs:
+                ref_pages.setdefault(full, set()).add(str(md.relative_to(root)))
+    reference_details = []
+    for full in sorted(ref_pages):
+        if full in known_names:
+            continue
+        data, err = c.run_json(["gh", "api", f"repos/{full}"], timeout=30)
+        resolved = data.get("full_name") if isinstance(data, dict) else None
+        reference_details.append(
+            {
+                "ref": full,
+                "resolved": resolved,
+                "archived": bool(data.get("archived")) if isinstance(data, dict) else None,
+                "url": data.get("html_url") if isinstance(data, dict) else None,
+                "error": err,
+                "pages": sorted(ref_pages[full]),
+            }
         )
 
     return {
@@ -133,6 +186,7 @@ def gather_content(cfg: dict) -> dict:
         "scope": scope,
         "releases": releases,
         "catalogue": catalogue,
+        "reference_details": reference_details,
         "links": {"checked": checked, "broken": broken, "remote_checked": check_remote},
     }
 

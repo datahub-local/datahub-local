@@ -609,7 +609,7 @@
         overflow: hidden;
         border: 1px solid var(--border-soft);
         border-radius: var(--radius-md);
-        background: #0B0F0C;
+        background: #10160E;
         isolation: isolate;
       }
 
@@ -748,7 +748,7 @@
 
       .query-story .node:hover {
         border-color: var(--dh-moss-mid);
-        background: #141C11;
+        background: #182016;
       }
 
       .query-story .node:active {
@@ -757,7 +757,7 @@
 
       .query-story .node.is-active {
         border-color: var(--dh-moss-light);
-        background: #182213;
+        background: #1A2418;
       }
 
       .query-story .node__top {
@@ -875,7 +875,7 @@
 
       .query-story .m-step.is-active {
         border-color: var(--dh-moss-light);
-        background: #182213;
+        background: #1A2418;
       }
 
       .query-story .m-step__top {
@@ -956,7 +956,7 @@
         left: 18px;
         width: 10px;
         height: 10px;
-        border: 2px solid #0B0F0C;
+        border: 2px solid #10160E;
         border-radius: 50%;
         background: var(--dh-cream);
         opacity: 0;
@@ -1499,10 +1499,10 @@
    CLUSTER MAP - interactive static topology
    ================================================ */
 .cluster-map {
-  --cluster-bg: #0B0F0C;
+  --cluster-bg: #10160E;
   --cluster-panel: #10160E;
-  --cluster-panel-hover: #141C11;
-  --cluster-panel-active: #182213;
+  --cluster-panel-hover: #182016;
+  --cluster-panel-active: #1A2418;
   --cluster-border: rgba(127, 175, 90, 0.24);
   --cluster-border-soft: rgba(127, 175, 90, 0.14);
   --cluster-muted: rgba(244, 242, 236, 0.68);
@@ -1581,7 +1581,7 @@
 .cluster-dot--arm { background: var(--dh-moss-light); }
 .cluster-dot--amd { background: var(--dh-moss-mid); }
 .cluster-dot--gpu { background: #E0B357; }
-.cluster-dot--nas { background: #D8E8C2; }
+.cluster-dot--nas { background: #C8E6A8; }
 .cluster-dot--network { background: var(--dh-moss-deep); }
 .cluster-dot--power { background: #A8B3A3; }
 
@@ -2115,7 +2115,7 @@
 .hw3d__role[data-role-filter="arm64"]::before { background: var(--dh-moss-light); }
 .hw3d__role[data-role-filter="amd64"]::before { background: var(--dh-moss-mid); }
 .hw3d__role[data-role-filter="gpu"]::before { background: #E0B357; }
-.hw3d__role[data-role-filter="nas"]::before { background: #D8E8C2; }
+.hw3d__role[data-role-filter="nas"]::before { background: #C8E6A8; }
 .hw3d__role[data-role-filter="network"]::before { background: var(--dh-moss-deep); }
 .hw3d__role[data-role-filter="power"]::before { background: #A8B3A3; }
 
@@ -2236,7 +2236,7 @@
 }
 
 /* Static system flow for case study pages */
-.system-flow {
+.md-typeset .system-flow {
   margin: 1.25rem 0 1.75rem;
   padding: 14px 16px;
   border: 1px solid var(--card-border);
@@ -2244,7 +2244,7 @@
   background: var(--card-bg);
 }
 
-.system-flow__label {
+.md-typeset .system-flow .system-flow__label {
   margin: 0 0 0.65rem;
   color: var(--meta);
   font-family: var(--font-mono);
@@ -2255,7 +2255,9 @@
   text-transform: uppercase;
 }
 
-.system-flow__list {
+/* Material sets `display: flow-root` on `.md-typeset ol`, so scope above
+   `.md-typeset` to keep the flow horizontal on desktop. */
+.md-typeset .system-flow .system-flow__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2265,10 +2267,11 @@
   list-style: none;
 }
 
-.system-flow__node {
+.md-typeset .system-flow .system-flow__node {
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
+  margin: 0;
   padding: 0.38rem 0.62rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -2279,7 +2282,7 @@
   line-height: 1.35;
 }
 
-.system-flow__index {
+.md-typeset .system-flow .system-flow__index {
   color: var(--meta);
   font-family: var(--font-mono);
   font-size: 9px;
@@ -2287,14 +2290,15 @@
   letter-spacing: 0.04em;
 }
 
-.system-flow__arrow {
+.md-typeset .system-flow .system-flow__arrow {
+  margin: 0;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.82rem;
   line-height: 1;
 }
 
-.system-flow__note {
+.md-typeset .system-flow .system-flow__note {
   margin: 0.65rem 0 0;
   color: var(--muted);
   font-size: 0.76rem;
@@ -2302,16 +2306,16 @@
 }
 
 @media (max-width: 640px) {
-  .system-flow__list {
+  .md-typeset .system-flow .system-flow__list {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .system-flow__node {
+  .md-typeset .system-flow .system-flow__node {
     width: 100%;
   }
 
-  .system-flow__arrow {
+  .md-typeset .system-flow .system-flow__arrow {
     align-self: center;
     transform: rotate(90deg);
   }

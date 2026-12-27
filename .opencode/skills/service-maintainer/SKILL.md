@@ -1,9 +1,9 @@
 ---
 name: service-maintainer
 description: Maintain the service pages — which services exist and their versions, including Helm chart and container image versions — by cross-checking the core versions file against the live cluster. Use when the user says "maintain services", "refresh versions", "check the service stack", or runs /maintain-services.
-allowed-tools: Bash(uv:*), Bash(gh:*), Bash(git:*), Bash(kubectl:*), Bash(helm:*)
+allowed-tools: Bash(uv:*), Bash(gh:*), Bash(kubectl:*), Bash(helm:*)
 license: Apache-2.0
-compatibility: Requires kubectl and helm access to the cluster, the core versions file, git, and uv with PyYAML.
+compatibility: Requires kubectl and helm access to the cluster, the core versions file, and uv with PyYAML.
 metadata:
   author: datahub-local
   version: "1.0"
@@ -32,19 +32,20 @@ shared contract.
 
 2. For each finding, edit the smallest page change:
    - `chart-version-mismatch` / `image-version-mismatch`: correct the version the
-     site states, and report the record-vs-cluster mismatch in the summary when
-     the two disagree. Never choose a side silently.
+     site states, and report the record-vs-cluster mismatch in the final summary
+     when the two disagree. Never choose a side silently.
    - A service deployed but unmentioned, or mentioned but gone: add or remove the
      entry in the relevant `docs/services/*.md` page.
    - `record-unavailable`: state which facts could not be cross-checked.
 
-3. Publish:
+3. Verify and leave the changes in the working tree:
 
    ```bash
-   uv run python $S/publish.py --domain services --dry-run
-   uv run python $S/publish.py --domain services --title "chore(services): <what>" \
-     --summary-file /tmp/services-summary.md
+   uv run mkdocs build --strict
    ```
+
+   Do not create a branch, commit, push, or open a pull request unless the user
+   explicitly asks.
 
 ## Rules
 

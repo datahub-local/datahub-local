@@ -52,7 +52,7 @@ engine serves it.
   relational sources, so a consumer joins lakehouse and database tables in one
   query.
 - An **MCP Trino tool** lets agents run bounded SQL against the same surface,
-  closing the loop with [MCP platform](mcp-platform.md).
+  closing the loop through the [Agent API gateway](agent-api-gateway.md).
 
 ## Technologies
 

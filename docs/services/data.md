@@ -46,7 +46,7 @@ flowchart LR
 
 <div class="svc-tags"><span class="svc-tag">orchestration</span> <span class="svc-tag">data-pipeline</span> <span class="svc-tag">python</span> <span class="svc-tag">scheduling</span></div>
 
-Airflow is the orchestration backbone. All data pipeline schedules — ETL jobs, Spark submissions, API pulls — are defined as DAGs in Python and synced via GitSync from the [datahub-local-workflows](https://github.com/datahub-local/datahub-local-workflows) repository. Components: API server, DAG processor, scheduler, triggerer, worker, and a CloudNative PostgreSQL backend.
+Airflow is the orchestration backbone. All data pipeline schedules — ETL jobs, Spark submissions, API pulls — are defined as DAGs in Python and synced via GitSync from the [datahub-local-ai](https://github.com/datahub-local/datahub-local-ai) repository. Components: API server, DAG processor, scheduler, triggerer, worker, and a CloudNative PostgreSQL backend.
 
 ---
 

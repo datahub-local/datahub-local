@@ -28,7 +28,7 @@ The T1-Plus sits on a shelf and holds the full cluster in a compact footprint. I
 | Top    | CHUWI AuBox (AMD64 worker)                                                       |
 | 2nd    | HORACO HC-SWTGW218AS managed switch                                               |
 | 3rd    | Three OrangePi 5B boards on the left tower; one OrangePi 4 LTS beside them.        |
-| 4th    | CWWK X86-P5 (NAS + AMD64 worker) and 160 W GaN USB supply                         |
+| 4th    | CWWK X86-P5 (NAS) and 160 W GaN USB supply                                        |
 | Bottom | Front power strip                                                                |
 | Rear   | UPS-fed splitter and CHUWI AuBox adapter; the NAS adapter position is schematic  |
 
@@ -64,7 +64,7 @@ graph TD
     Switch -->|"1 GbE"| W2["OrangePi 5B #2\nARM64 Worker · 16 GB"]
     Switch -->|"1 GbE"| W3["OrangePi 5B #3\nARM64 Worker · 16 GB"]
     Switch -->|"2.5 GbE"| AMD["CHUWI AuBox\nAMD64 Worker · Ryzen 7 8745HS · 48 GB"]
-    Switch -->|"2.5 GbE"| NAS["CWWK X86-P5\nNAS + AMD64 Worker · 16 GB"]
+    Switch -->|"2.5 GbE"| NAS["CWWK X86-P5\nNAS · 16 GB"]
     Switch -->|"1 GbE"| AMD2["Lenovo Legion\nAMD64 GPU Worker · Ryzen 5 5600H · 24 GB · RTX 3060M"]
 
     UPS["CyberPower UPS"] -->|"USB · NUT monitoring and shutdown"| NAS
@@ -83,8 +83,8 @@ The cluster has evolved over time as hardware was added and replaced. The curren
     - High-performance mini-PC; used for compute-heavy jobs (Spark and Trino).
 4. **GPU Worker — Lenovo Legion (AMD Ryzen 5 5600H, 24 GB RAM, RTX 3060M)**
     - Runs Ollama with `qwen3.5:4b` for local inference consumed by Sympozium agents.
-4. **NAS + Worker: CWWK X86-P5 (Intel N305, 16 GB RAM)**
-    - Acts as the NFS file server and a Kubernetes worker simultaneously.
+4. **NAS: CWWK X86-P5 (Intel N305, 16 GB RAM)**
+    - Acts as the NFS file server for the cluster's shared storage.
     - 128 GB NVMe boot SSD and 3 × 1 TB NVMe SSDs in RAID.
 5. **CyberPower UPS**
     - Protects the cluster against power outages and ensures a clean, graceful shutdown.
@@ -130,7 +130,7 @@ The current hardware used in the cluster. The list has evolved since the initial
 | OrangePi 5B × 3 | 16 GB LPDDR4/4X, RK3588S, onboard eMMC                | ARM64 Workers       |
 | CHUWI AuBox     | AMD Ryzen 7 8745HS, 48 GB RAM                        | Heavy AMD64 Worker  |
 | Lenovo Legion   | AMD Ryzen 5 5600H, 24 GB RAM, RTX 3060M              | GPU Worker / Ollama |
-| CWWK X86-P5     | Intel N305, 16 GB RAM, 128 GB NVMe boot SSD and 3 × 1 TB NVMe SSDs in RAID. | NAS + AMD64 Worker  |
+| CWWK X86-P5     | Intel N305, 16 GB RAM, 128 GB NVMe boot SSD and 3 × 1 TB NVMe SSDs in RAID. | NAS                 |
 
 **Networking & Power**
 

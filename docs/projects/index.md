@@ -17,26 +17,19 @@ full case study with the problem, approach, technologies, outcome, and source.
     Ingestion, Iceberg storage in Garage, a Polaris catalog, Trino federation,
     dbt transformations, and Superset dashboards.
 
-- ![A blank paper receipt curling into a tidy grid of blank tiles](../assets/img/showcase/data-analytics/bodega-cover.webp)
-
-    :material-cart: **[Bodega shopping analytics](bodega.md)**
-
-    Supermarket invoices turned into a structured Iceberg dataset and a weekly
-    spend digest, described by method and aggregates only.
-
-- ![A sealed frosted-glass ledger box, closed and unmarked](../assets/img/showcase/data-analytics/personal-finance-cover.webp)
-
-    :material-cash-multiple: **[Personal finance datalake](personal-finance.md)**
-
-    A private analytics pipeline over personal documents with a governed SQL
-    surface and no source rows published.
-
 - ![A precision lens aligning several thin light beams onto one plane](../assets/img/showcase/data-analytics/semantic-layer-cover.webp)
 
     :material-table: **[Semantic layer for agents](semantic-layer.md)**
 
     A catalogued, versioned SQL surface over the lakehouse so agents and BI
     tools query the same governed definitions.
+
+- ![A blank paper receipt curling into a tidy grid of blank tiles](../assets/img/showcase/data-analytics/bodega-cover.webp)
+
+    :material-cart: **[Bodega shopping analytics](bodega.md)**
+
+    Supermarket invoices turned into a structured Iceberg dataset and a weekly
+    spend digest, described by method and aggregates only.
 
 - ![A branching root system with lit inspection nodes, one branch marked](../assets/img/showcase/data-analytics/data-quality-lineage-cover.webp)
 
@@ -45,11 +38,25 @@ full case study with the problem, approach, technologies, outcome, and source.
     dbt tests, explicit model lineage, and Iceberg snapshots applied to the
     lakehouse tables.
 
+- ![A sealed frosted-glass ledger box, closed and unmarked](../assets/img/showcase/data-analytics/personal-finance-cover.webp)
+
+    :material-cash-multiple: **[Personal finance datalake](personal-finance.md)**
+
+    A private analytics pipeline over personal documents with a governed SQL
+    surface and no source rows published.
+
 </div>
 
 ## AI & Agents
 
 <div class="grid cards" markdown>
+
+- ![A brass arm stitching green thread through a fan of blank slate plates](../assets/img/showcase/ai-agents/agentic-code-automation-cover.webp)
+
+    :material-robot-happy: **[Agentic code automation](agentic-code-automation.md)**
+
+    An issue becomes a reviewed pull request in any repository, with one agent
+    owning the code and the board owning the state.
 
 - ![Small matte survey drones hovering over a dark contoured surface](../assets/img/showcase/ai-agents/sre-agents-cover.webp)
 
@@ -58,12 +65,12 @@ full case study with the problem, approach, technologies, outcome, and source.
     Narrow, scheduled agents that investigate alerts and trends through bounded
     MCP tools and report in a fixed format.
 
-- ![A docking hub of six identical read-only ports](../assets/img/showcase/ai-agents/mcp-platform-cover.webp)
+- ![A docking hub of six identical read-only ports](../assets/img/showcase/ai-agents/agent-api-gateway-cover.webp)
 
-    :material-connection: **[MCP platform](mcp-platform.md)**
+    :material-router-network: **[Agent API gateway](agent-api-gateway.md)**
 
-    Read-only Model Context Protocol servers exposing Prometheus, Loki,
-    Kubernetes, Trino, Polaris, and Garage facts to agents safely.
+    LiteLLM as the single authenticated API entry for local and hosted models
+    and the cluster's MCP tool servers.
 
 - ![A paper lantern hanging in a dark studio as motes gather into a shape](../assets/img/showcase/ai-agents/oracle-responder-cover.webp)
 
@@ -81,17 +88,10 @@ full case study with the problem, approach, technologies, outcome, and source.
 
 - ![A ceramic compute block glowing like a hearth](../assets/img/showcase/ai-agents/local-inference-cover.webp)
 
-    :material-gpu: **[Local inference + GPU node](local-inference.md)**
+    :material-expansion-card: **[Local inference + GPU node](local-inference.md)**
 
     A GPU worker serving a local model through Ollama for private, offline
     inference and agent workloads.
-
-- ![A brass arm stitching green thread through a fan of blank slate plates](../assets/img/showcase/ai-agents/agentic-code-automation-cover.webp)
-
-    :material-robot-happy: **[Agentic code automation](agentic-code-automation.md)**
-
-    An issue becomes a reviewed pull request in any repository, with one agent
-    owning the code and the board owning the state.
 
 </div>
 
@@ -99,11 +99,11 @@ full case study with the problem, approach, technologies, outcome, and source.
 
 <div class="grid cards" markdown>
 
-- ![The DataHub.local cluster, a seven-node mini-PC rack in a dark studio setting](../assets/img/homelab_20260920_ai.jpg)
+- ![The DataHub.local cluster, a six-node mini-PC rack in a dark studio setting](../assets/img/homelab_20260920_ai.jpg)
 
     :material-server-network: **[Cloud-at-home on mini-PCs](cloud-at-home.md)**
 
-    A seven-node heterogeneous Kubernetes cluster assembled, provisioned, and
+    A six-node heterogeneous Kubernetes cluster assembled, provisioned, and
     operated from Git.
 
 - ![Concentric brass rings converging on one aligned notch](../assets/img/showcase/platform-operations/gitops-platform-cover.webp)

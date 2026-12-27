@@ -74,5 +74,5 @@ source of truth.
 ## Further reading
 
 - [Automation services](../services/automation.md): ensembles and trust boundaries
-- [MCP platform](mcp-platform.md): the tool layer beneath the oracle
+- [Agent API gateway](agent-api-gateway.md): the model and tool entry beneath the oracle
 - [Monitoring](../services/monitoring.md): where the evidence originates

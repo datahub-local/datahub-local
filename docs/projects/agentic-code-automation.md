@@ -104,8 +104,8 @@ two components can disagree about where a task stands.
 
 Every box is a service. The outer group is the cluster, the inner groups are
 namespaces, and the dashed boxes sit outside the homelab. LiteLLM is the single
-exit for model calls, so the code turn can run on the local model or on a hosted
-provider without changing anything above it.
+API entry for both model calls and MCP tools, so the code turn can run on the
+local model or on a hosted provider without changing anything above it.
 
 ```mermaid
 flowchart TB
@@ -194,9 +194,11 @@ agent starts from `main` and the loop runs again.
 ## Technologies
 
 - **Hermes Agent** for dispatch, board writes, question handling, and the Slack
-  front door, calling a model through the local LiteLLM gateway
+  front door, calling models and MCP tools through LiteLLM
 - **OpenCode** behind an authenticated proxy for the code turn, reached through a
-  seven-tool MCP shim
+  seven-tool MCP shim and using LiteLLM for both models and MCP servers
+- **LiteLLM** as the single API entry for `/v1` model calls and `/mcp` MCP tools,
+  with LiteLLM virtual-key or Dex OAuth authentication
 - **GitHub Apps**, one for the manager and one for the coder, with installation
   tokens minted by a sidecar on loopback instead of a personal token in the Pod
 - **GitHub Projects** as the only state store, `agent` labels as the delegation

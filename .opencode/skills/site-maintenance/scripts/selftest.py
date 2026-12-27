@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """Self-tests for the site maintainer.
 
-Exercises the safety guards in publish.py and the synthetic-drift behaviour of
-check.py without touching any real source. Run:
+Exercises the synthetic-drift behaviour of check.py without touching any real
+source. Run:
 
     uv run python .opencode/skills/site-maintenance/scripts/selftest.py
 """
 
 from __future__ import annotations
 
-import os
-import subprocess
 import tempfile
 from pathlib import Path
 
 import check
 import common as c
 import gather
-import publish
 
 PASS, FAIL = [], []
 
@@ -26,83 +23,6 @@ def expect(name: str, cond: bool, detail: str = ""):
     (PASS if cond else FAIL).append(name)
     mark = "ok  " if cond else "FAIL"
     print(f"  {mark} {name}{(' :: ' + detail) if (detail and not cond) else ''}")
-
-
-def _git(args, cwd):
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False)
-
-
-def test_publish_guards():
-    print("publish guards")
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        (tmp / "docs").mkdir()
-        (tmp / "openspec").mkdir()
-        (tmp / "docs" / "a.md").write_text("hello")
-        (tmp / "openspec" / "x.md").write_text("plan")
-        _git(["init", "-b", "main"], tmp)
-        _git(["config", "user.email", "t@t"], tmp)
-        _git(["config", "user.name", "t"], tmp)
-        _git(["add", "-A"], tmp)
-        _git(["commit", "-m", "init"], tmp)
-        (tmp / "docs" / "a.md").write_text("changed")
-        (tmp / "openspec" / "x.md").write_text("changed too")
-
-        here = os.getcwd()
-        os.chdir(tmp)
-        try:
-            paths = publish.changed_site_paths()
-            expect("only site paths are publishable", paths == ["docs/a.md"], str(paths))
-            expect("default branch detected as main", publish.default_branch() == "main", publish.default_branch())
-            for domain in ("content", "platform", "services"):
-                b = publish.branch_name(domain)
-                expect(f"branch for {domain} is not a default branch", b not in ("main", "master"), b)
-        finally:
-            os.chdir(here)
-
-    src = Path(publish.__file__).read_text()
-    expect("publish never force-pushes", "--force" not in src)
-    expect("publish never merges", "pr merge" not in src)
-    expect("publish never pushes the base branch directly",
-           "push\", \"-u\", \"origin\", base" not in src)
-
-
-def test_idempotency():
-    print("PR idempotency")
-    real_run = publish.c.run
-
-    def fake_existing(cmd, **kw):
-        if cmd[:3] == ["gh", "pr", "list"]:
-            return {"found": True, "rc": 0, "stdout": '[{"number":5,"url":"http://x/5"}]', "stderr": ""}
-        return {"found": True, "rc": 0, "stdout": "", "stderr": ""}
-
-    calls = []
-
-    def record(cmd, **kw):
-        calls.append(cmd)
-        return fake_existing(cmd, **kw)
-
-    publish.c.run = record  # type: ignore[assignment]
-    try:
-        action, url = publish.open_pr("content", "content-maintainer/2026-01-01", "main", "t", None)
-        expect("existing PR is updated, not recreated", action == "updated" and url == "http://x/5")
-        expect("no create call when a PR exists", not any(c[:3] == ["gh", "pr", "create"] for c in calls))
-    finally:
-        publish.c.run = real_run  # type: ignore[assignment]
-
-    def fake_none(cmd, **kw):
-        if cmd[:3] == ["gh", "pr", "list"]:
-            return {"found": True, "rc": 0, "stdout": "[]", "stderr": ""}
-        if cmd[:3] == ["gh", "pr", "create"]:
-            return {"found": True, "rc": 0, "stdout": "http://x/new", "stderr": ""}
-        return {"found": True, "rc": 0, "stdout": "", "stderr": ""}
-
-    publish.c.run = fake_none  # type: ignore[assignment]
-    try:
-        action, url = publish.open_pr("content", "b", "main", "t", None)
-        expect("new PR created when none exists", action == "created" and url == "http://x/new")
-    finally:
-        publish.c.run = real_run  # type: ignore[assignment]
 
 
 def test_record_unavailable():
@@ -120,27 +40,6 @@ def test_record_unavailable():
         expect("unreadable record is reported", "record-unavailable" in kinds)
     finally:
         gather.gather_platform = real_gather  # type: ignore[assignment]
-
-
-def test_build_guard():
-    print("build guard")
-    real_run = publish.c.run
-    publish.c.run = lambda cmd, **kw: (  # type: ignore[assignment]
-        {"found": True, "rc": 1, "stdout": "", "stderr": "boom"} if "mkdocs" in cmd else real_run(cmd, **kw)
-    )
-    try:
-        ok, err = publish.build_ok()
-        expect("failing build is reported", ok is False and "boom" in err, err)
-    finally:
-        publish.c.run = real_run  # type: ignore[assignment]
-    publish.c.run = lambda cmd, **kw: (  # type: ignore[assignment]
-        {"found": True, "rc": 0, "stdout": "ok", "stderr": ""} if "mkdocs" in cmd else real_run(cmd, **kw)
-    )
-    try:
-        ok, _ = publish.build_ok()
-        expect("passing build is accepted", ok is True)
-    finally:
-        publish.c.run = real_run  # type: ignore[assignment]
 
 
 def test_content_synthetic():
@@ -173,6 +72,154 @@ def test_content_synthetic():
             expect("broken link reported", "broken-link" in kinds)
             expect("new repo not catalogued reported", "repo-not-catalogued" in kinds)
             expect("archived repo reported", "repo-archived" in kinds)
+        finally:
+            c.repo_root = real_root  # type: ignore[assignment]
+            gather.gather_content = real_gather  # type: ignore[assignment]
+
+
+def test_content_freshness_and_consistency():
+    print("content freshness and consistency")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "docs" / "projects").mkdir(parents=True)
+        (root / "docs" / "stylesheets").mkdir(parents=True)
+        (root / "docs" / "stylesheets" / "tokens.css").write_text(":root { --dh-ink: #0E1116; }\n")
+        (root / "docs" / "projects" / "index.md").write_text(
+            "# Projects\n\n"
+            "- ![cover](../assets/img/cover.webp)\n\n"
+            "    **[Demo](demo.md)**\n"
+        )
+        (root / "docs" / "projects" / "demo.md").write_text(
+            "# Demo\n"
+            '  <span class="meta-pill meta-pill--status">Running</span>\n'
+            '<a href="https://github.com/datahub-local/demo">GitHub</a>\n'
+            '<figure markdown="span">\n'
+            "  ![hero](../assets/img/hero.webp){ width=\"1024\" }\n"
+            "</figure>\n"
+        )
+        (root / "docs" / "projects" / "unlisted.md").write_text(
+            "# Unlisted\n"
+            '  <span class="meta-pill meta-pill--status">Running</span>\n'
+        )
+        (root / "docs" / "index.md").write_text('<article class="work-card"></article>\n')
+        paragraph = (
+            "This paragraph is intentionally long enough to be detected as a duplicated "
+            "narrative passage across two pages. "
+        ) * 3
+        (root / "docs" / "a.md").write_text("# A\n\n" + paragraph + "\n")
+        (root / "docs" / "b.md").write_text("# B\n\n" + paragraph + "\n")
+        (root / "docs" / "bad.md").write_text(
+            "Color #FF0000 is off brand. :material-gpu: is not an icon.\n"
+        )
+        (root / "mkdocs.yml").write_text(
+            "nav:\n"
+            "  - Home: index.md\n"
+            "  - Missing: nope.md\n"
+            "extra:\n"
+            "  platform:\n"
+            "    projects: 99\n"
+            "    featured_projects: 5\n"
+        )
+        real_root = c.repo_root
+        real_gather = gather.gather_content
+        c.repo_root = lambda: root  # type: ignore[assignment]
+        gather.gather_content = lambda cfg: {  # type: ignore[assignment]
+            "sources": {"github": {"available": True, "errors": {}}},
+            "scope": [
+                {"name": "datahub-local/demo", "in_scope": True, "archived": True,
+                 "fork": False, "private": False, "pushed_at": "2026-09-01T00:00:00Z",
+                 "url": "u", "description": "d"},
+            ],
+            "releases": {},
+            "catalogue": {"path": "docs/projects/index.md", "exists": True,
+                          "github_refs": ["https://github.com/datahub-local/demo"]},
+            "reference_details": [
+                {"ref": "datahub-local/old", "resolved": "datahub-local/new",
+                 "pages": ["docs/projects/demo.md"], "error": None, "url": "u"},
+                {"ref": "datahub-local/gone", "resolved": None,
+                 "pages": ["docs/projects/demo.md"], "error": "not found"},
+            ],
+            "links": {"checked": 0, "broken": [], "remote_checked": False},
+        }
+        try:
+            out = check.check_content({"orgs": ["datahub-local"], "freshness": {"status_stale_days": 180}})
+            kinds = {f["kind"] for f in out["findings"]}
+            expect("stale count reported", "stale-figure" in kinds)
+            expect("duplicated narrative reported", "duplicated-narrative" in kinds)
+            expect("missing nav target reported", "nav-target-missing" in kinds)
+            expect("project page missing from nav reported", "project-nav-missing" in kinds)
+            expect("project page missing card reported", "project-card-missing" in kinds)
+            expect("off-brand color reported", "off-brand-color" in kinds)
+            expect("unknown icon reported", "unknown-icon" in kinds)
+            expect("archived project status reported", "status-stale" in kinds)
+            expect("renamed repository reported", "repo-renamed" in kinds)
+            expect("removed repository reported", "repo-removed" in kinds)
+        finally:
+            c.repo_root = real_root  # type: ignore[assignment]
+            gather.gather_content = real_gather  # type: ignore[assignment]
+
+
+def test_content_images():
+    print("content images and manifest")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "docs" / "projects").mkdir(parents=True)
+        (root / "docs" / "assets" / "img").mkdir(parents=True)
+        (root / "docs" / "assets" / "img" / "cover.webp").write_bytes(b"cover")
+        (root / "docs" / "assets" / "img" / "hero.webp").write_bytes(b"hero")
+        (root / "docs" / "projects" / "index.md").write_text(
+            "# Projects\n\n"
+            "- ![cover](../assets/img/cover.webp)\n\n"
+            "    **[Demo](demo.md)**\n\n"
+            "- ![missing cover](../assets/img/missing.webp)\n\n"
+            "    **[New](new.md)**\n"
+        )
+        (root / "docs" / "projects" / "demo.md").write_text(
+            "# Demo\n"
+            '<a href="https://github.com/datahub-local/demo">GitHub</a>\n'
+            '<figure markdown="span">\n'
+            "  ![hero](../assets/img/hero.webp){ width=\"1024\" }\n"
+            "</figure>\n"
+        )
+        (root / "docs" / "projects" / "new.md").write_text("# New\n")
+        manifest_dir = root / ".opencode" / "skills" / "showcase-image-generator" / "config"
+        manifest_dir.mkdir(parents=True)
+        manifest_path = manifest_dir / "manifest.yaml"
+        manifest_path.write_text(
+            "version: 1\n"
+            "images:\n"
+            "  demo/cover:\n"
+            "    date: '2020-01-01T00:00:00+00:00'\n"
+            "    file: docs/assets/img/cover.webp\n"
+            "  demo/hero:\n"
+            "    date: '2020-01-01T00:00:00+00:00'\n"
+            "    file: docs/assets/img/hero.webp\n"
+        )
+        real_root = c.repo_root
+        real_gather = gather.gather_content
+        c.repo_root = lambda: root  # type: ignore[assignment]
+        gather.gather_content = lambda cfg: {  # type: ignore[assignment]
+            "sources": {"github": {"available": True, "errors": {}}},
+            "scope": [
+                {"name": "datahub-local/demo", "in_scope": True, "archived": False,
+                 "fork": False, "private": False, "pushed_at": "2026-09-01T00:00:00Z",
+                 "url": "u", "description": "d"},
+            ],
+            "releases": {},
+            "catalogue": {"path": "docs/projects/index.md", "exists": True,
+                          "github_refs": ["https://github.com/datahub-local/demo"]},
+            "reference_details": [],
+            "links": {"checked": 0, "broken": [], "remote_checked": False},
+        }
+        try:
+            out = check.check_content({})
+            kinds = {f["kind"] for f in out["findings"]}
+            expect("missing project image reported", "missing-image" in kinds)
+            expect("stale image reported from generator manifest", "image-maybe-stale" in kinds)
+            manifest_path.unlink()
+            out = check.check_content({})
+            kinds = {f["kind"] for f in out["findings"]}
+            expect("missing manifest reported", "image-manifest-missing" in kinds)
         finally:
             c.repo_root = real_root  # type: ignore[assignment]
             gather.gather_content = real_gather  # type: ignore[assignment]
@@ -253,11 +300,10 @@ def test_services_synthetic():
 
 def main() -> int:
     print("site-maintenance self-tests")
-    test_publish_guards()
-    test_idempotency()
     test_record_unavailable()
-    test_build_guard()
     test_content_synthetic()
+    test_content_freshness_and_consistency()
+    test_content_images()
     test_platform_synthetic()
     test_platform_unreachable()
     test_services_synthetic()

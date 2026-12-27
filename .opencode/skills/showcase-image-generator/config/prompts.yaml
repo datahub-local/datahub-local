@@ -192,14 +192,14 @@ images:
     prompt: >-
       A wide dark terrain of soft contours with delicate survey drones casting
       thin moss-green light cones onto it, one small anomaly ringed by light.
-  - slug: mcp-platform
+  - slug: agent-api-gateway
     group: ai-agents
     surface: cover
     alt: A docking hub of six identical read-only ports
     prompt: >-
       A compact matte aluminium docking hub with six identical frosted-glass
       apertures arranged around it, all blank and without labels.
-  - slug: mcp-platform
+  - slug: agent-api-gateway
     group: ai-agents
     surface: hero
     alt: A dark docking rack of six frosted apertures with light entering only

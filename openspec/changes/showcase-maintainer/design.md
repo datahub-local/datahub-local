@@ -24,8 +24,8 @@ See `proposal.md` — Why. Current state that shapes the approach:
   planning and introduces the `showcase-image-generator` skill, whose script this
   change consumes.
 - Precedent: the Sympozium `homelab-reviewer` ensemble runs a scheduled GitHub
-  persona that may only comment. This design stays read-mostly and delivers a
-  branch + PR instead.
+  persona that may only comment. This design stays read-mostly and edits the
+  site files directly in the working tree instead.
 - The platform's standing rule is **"code gathers; the model writes"**.
 
 ## Goals / Non-Goals
@@ -36,8 +36,8 @@ See `proposal.md` — Why. Current state that shapes the approach:
   domain and a combined run.
 - Deterministic, verifiable inputs from GitHub, the record, and the cluster.
 - Surface record-versus-cluster disagreements instead of hiding them.
-- Safe by construction: PR only, site repo only, never the default branch, never
-  a merge.
+- Safe by construction: edit this site repo only, leave changes uncommitted, and
+  never create a branch, commit, push, or open a PR unless asked.
 - Runnable manually now, by a scheduler later, with no definition change.
 
 **Non-Goals:**
@@ -45,7 +45,8 @@ See `proposal.md` — Why. Current state that shapes the approach:
 - Scheduling inside Sympozium (a follow-up change).
 - Editing `datahub-local-bootstrap`, `datahub-local-core`, or any repository
   other than this site; drift found there is reported, not fixed.
-- Judging or merging pull requests (that is `renovate-reviewer`'s job).
+- Committing, pushing, or opening pull requests by default; the owner decides
+  whether to keep the working-tree edits as a commit.
 - Inventing new site content beyond correcting what exists.
 - A general-purpose GitHub or Kubernetes agent.
 
@@ -80,8 +81,8 @@ GitHub Action (cannot reason, and cannot reach the cluster safely).
   -------------                              --------------------------------
   content:  gh repo list/view/release        compare facts to site pages
             link + image existence            decide drift vs. deliberate
-  platform: inventory + kubectl nodes         propose minimal edits
-            namespaces, roles                 open branch + PR, or report no-op
+  platform: inventory + kubectl nodes         edit the page in place
+            namespaces, roles                 or report no-op
   services: _version.yaml + helm/images
   emit compact JSON facts per domain
 ```
@@ -116,17 +117,18 @@ from the inventory and the live node list; service scope from `_version.yaml` an
 the deployed releases. The maintainer fails loudly when a catalogued repository
 or a referenced service no longer exists.
 
-### D5 — PR-only, idempotent, one PR per domain
+### D5 — In-place edits, idempotent, one domain at a time
 
 ```
-  branch per domain:  <domain>-maintainer/<YYYY-MM-DD>
-  if an open PR for that domain exists -> update it, do not open a second
-  if there are no corrections          -> open nothing; report and exit 0
-  never commit to the default branch; never merge; never force-push
+  edit directly in this checkout's working tree for the domain being run
+  if there are no corrections -> change nothing; report and exit 0
+  leave changes uncommitted; no branch, commit, push, or pull request
+  unless the user explicitly asks for them
 ```
 
-Rationale: separation keeps review boundaries clear and matches the domain
-split; per-domain idempotency means a weekly run cannot accumulate open PRs.
+Rationale: the owner maintains the site from this checkout and wants the
+corrections applied directly; the per-domain split keeps the diff easy to
+review, and no-op runs leave the tree untouched.
 
 ### D6 — Image refresh stays conservative and delegated
 
@@ -136,45 +138,44 @@ narrow: onboarding a project whose card was just added and has no cover or hero,
 and regenerating one named slug whose subject changed enough to make its image
 misleading. The skill's default intent is onboarding, so a maintainer pass never
 refreshes the set wholesale. Generation is paid and non-deterministic, so churn
-here defeats the "one family" goal; the decision is recorded in the PR summary.
-The manifest the generator writes under its own `config/` is the record of
-generation dates the freshness check reads.
+here defeats the "one family" goal; the decision is recorded in the pass
+summary. The manifest the generator writes under its own `config/` is the record
+of generation dates the freshness check reads.
 
 ### D7 — Facts, not guesses; privacy is a hard boundary
 
 No invented figure, link, node, service, or project. When a value cannot be
 verified it is left unchanged or the unsupported claim removed, and the gap is
 recorded. Real personal data (shopping, banking) never appears on the site or in
-a PR.
+a summary.
 
 ### D8 — Credentials from the environment, least privilege
 
 `gh` authenticates from the environment (an authenticated identity or
 `GH_TOKEN`); the cluster is read through the ambient kubeconfig. No committed
-secret. The token needs repository read plus pull-request write on the target
-organizations — no administration, no merge rights — and the kubeconfig needs
-read-only access, which the platform and service domains require and the content
-domain does not.
+secret. The token needs repository read access on the target organizations, and
+the kubeconfig needs read-only access, which the platform and service domains
+require and the content domain does not.
 
 ## Risks / Trade-offs
 
-- **The model proposes an incorrect change** → Every edit cites a fetched fact; a
-  human reviews the PR before merge.
-- **Three PRs per run could feel noisy** → Per-domain idempotency and quiet no-op
-  runs; a combined run reports which domains were current.
+- **The model edits an incorrect change** → Every edit cites a fetched fact and
+  stays in the working tree for the owner to review as a diff.
+- **A domain pass could leave partial edits** → Per-domain idempotency and quiet
+  no-op runs; a combined run reports which domains were current.
 - **The cluster is unreachable where a domain runs** → The platform and service
   passes fail loudly and name the unreachable source rather than reporting the
   site as correct.
 - **Record-versus-cluster disagreement mis-scoped** → Reported, not fixed; the
   site follows the cluster only where sources agree.
-- **Token or kubeconfig scope too broad** → Read + PR write only; no admin, no
-  merge; cluster access is read-only.
+- **Token or kubeconfig scope too broad** → Read only; cluster access is
+  read-only.
 - **False content drift from forks, archived, or private repos** → Explicit
   include/exclude list.
 - **Site changes break the build** → The relevant skill runs `mkdocs build
-  --strict` on the branch before opening its PR.
+  --strict` and reports a failure.
 - **Later scheduler lacks interactive context** → Domain skills take no
-  interactive input; orgs, branch, and dry-run are parameters.
+  interactive input; orgs, paths, and dry-run are parameters.
 
 ## Migration Plan
 
@@ -183,8 +184,7 @@ domain does not.
 3. Dry-run each domain: gather facts, list proposed corrections, write nothing.
 4. Run each domain for real; confirm only intended files changed and the site
    builds.
-5. Rollback: close the PRs and delete the branches; the default branch never
-   changed.
+5. Rollback: restore the working-tree files; no branch or remote ref changed.
 
 ## Open Questions
 
@@ -193,6 +193,6 @@ domain does not.
   (`kubectl` vs. the `mcp-k8s` server used by the agents).
 - The intended cadence (proposed weekly) and which domains a Sympozium schedule
   should own first.
-- Whether an umbrella run should ever combine domains into a single PR.
+- Whether an umbrella run should ever combine domains into a single pass.
 - How to route reported record-versus-cluster drift to the owning repository
-  (for example, an issue rather than only a PR summary).
+  (for example, an issue rather than only a summary).

@@ -183,10 +183,10 @@ images:
     provider: openrouter
     seed: null
     width: 1024
-  mcp-platform/cover:
+  agent-api-gateway/cover:
     alt: A docking hub of six identical read-only ports
     date: '2026-09-20T12:51:29+00:00'
-    file: docs/assets/img/showcase/ai-agents/mcp-platform-cover.webp
+    file: docs/assets/img/showcase/ai-agents/agent-api-gateway-cover.webp
     height: 288
     licence: to-verify
     model: google/gemini-3.1-flash-image
@@ -196,10 +196,10 @@ images:
     provider: openrouter
     seed: null
     width: 512
-  mcp-platform/hero:
+  agent-api-gateway/hero:
     alt: A dark docking rack of six frosted apertures with light entering only
     date: '2026-09-20T12:51:40+00:00'
-    file: docs/assets/img/showcase/ai-agents/mcp-platform-hero.webp
+    file: docs/assets/img/showcase/ai-agents/agent-api-gateway-hero.webp
     height: 439
     licence: to-verify
     model: google/gemini-3.1-flash-image

@@ -90,7 +90,7 @@ ArgoCD is the engine of the GitOps pipeline. It watches `datahub-local-secrets`,
 
 ```mermaid
 flowchart LR
-    classDef git fill:#1e2b1c,color:#A3CF7A,stroke:#5E8A3F,stroke-width:2px
+    classDef git fill:#121914,color:#A3CF7A,stroke:#5E8A3F,stroke-width:2px
     classDef argo fill:#5E8A3F,color:#F4F2EC,stroke:#A3CF7A,stroke-width:2px
     classDef k8s fill:#3d5c28,color:#F4F2EC,stroke:#7FAF5A,stroke-width:2px
 
@@ -112,7 +112,7 @@ flowchart LR
 
 <div class="svc-tags"><span class="svc-tag">automation</span> <span class="svc-tag">workflows</span> <span class="svc-tag">low-code</span> <span class="svc-tag">integration</span></div>
 
-n8n is a self-hosted alternative to Zapier/Make. Workflow definitions are stored in [datahub-local-workflows/n8n/](https://github.com/datahub-local/datahub-local-workflows). Components: main app, worker, webhook server, Redis queue, and PostgreSQL for metadata.
+n8n is a self-hosted alternative to Zapier/Make. Workflow definitions are stored in [datahub-local-ai/agents/n8n/](https://github.com/datahub-local/datahub-local-ai/tree/main/agents/n8n). Components: main app, worker, webhook server, Redis queue, and PostgreSQL for metadata.
 
 **Core use cases:**
 
@@ -163,7 +163,7 @@ Sympozium runs the active autonomous agent ensembles in `automation`. Its curren
 
 <div class="svc-tags"><span class="svc-tag">agent</span> <span class="svc-tag">github</span> <span class="svc-tag">slack</span> <span class="svc-tag">taskboard</span></div>
 
-Hermes is the chat-driven agent in `automation`. It runs the `nousresearch/hermes-agent` image against the local LiteLLM model, keeps its state on one Longhorn volume, and reaches the homelab from one Slack app over Socket Mode. The dashboard sits behind OIDC; Slack is the everyday surface.
+Hermes is the chat-driven agent in `automation`. It runs the `nousresearch/hermes-agent` image against LiteLLM for model calls and MCP tools, keeps its state on one Longhorn volume, and reaches the homelab from one Slack app over Socket Mode. The dashboard sits behind OIDC; Slack is the everyday surface.
 
 It has two jobs. A `taskboard-tick` job reads the GitHub Project board every ten minutes, starts a session on the lowest-numbered `Ready` issue that carries the `agent` label, and moves the card as the work advances. Between ticks it answers the owner: a question, a comment forwarded to a running session, or a board request.
 

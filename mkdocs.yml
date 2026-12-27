@@ -85,7 +85,7 @@ extra:
   platform:
     projects: 15
     featured_projects: 6
-    nodes: 7
+    nodes: 6
     architectures: 2
     services: "25+"
     cores: 52
@@ -100,17 +100,17 @@ nav:
       - Catalogue: projects/index.md
       - Data & Analytics:
           - Lakehouse core: projects/lakehouse-core.md
-          - Bodega: projects/bodega.md
-          - Personal finance: projects/personal-finance.md
           - Semantic layer: projects/semantic-layer.md
+          - Bodega: projects/bodega.md
           - Data quality & lineage: projects/data-quality-lineage.md
+          - Personal finance: projects/personal-finance.md
       - AI & Agents:
+          - Agentic code automation: projects/agentic-code-automation.md
           - SRE agents: projects/sre-agents.md
-          - MCP platform: projects/mcp-platform.md
+          - Agent API gateway: projects/agent-api-gateway.md
           - Cluster oracle: projects/oracle-responder.md
           - AI content engine: projects/ai-content-engine.md
           - Local inference: projects/local-inference.md
-          - Agentic code automation: projects/agentic-code-automation.md
       - Platform & Operations:
           - Cloud at home: projects/cloud-at-home.md
           - GitOps platform: projects/gitops-platform.md

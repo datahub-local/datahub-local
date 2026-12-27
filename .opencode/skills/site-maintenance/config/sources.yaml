@@ -8,10 +8,14 @@ orgs:
   - alvsanand
 
 # Repository scope for the content domain. An entry in `include` is always in
-# scope; otherwise a repository is in scope when its org is listed above, it is
-# not a fork, and it is not named in `exclude`. Archived repositories stay in
-# scope so their card can be marked archived rather than silently dropped.
+# scope; otherwise a repository is in scope when its org is in `catalog_orgs`
+# (default: every org listed above), it is not a fork, and it is not named in
+# `exclude`. Archived repositories stay in scope so their card can be marked
+# archived rather than silently dropped. The `alvsanand` org is fetched for
+# references but is not part of the showcase catalogue.
 repositories:
+  catalog_orgs:
+    - datahub-local
   include: []
   exclude:
     - datahub-local/datahub-local-private-config
@@ -49,6 +53,18 @@ paths:
   core_versions:
     default: ../datahub-local-core/values/_version.yaml
     env: SITE_MAINTAINER_CORE_VERSIONS
+  generator_manifest:
+    default: .opencode/skills/showcase-image-generator/config/manifest.yaml
+    env: SITE_MAINTAINER_GENERATOR_MANIFEST
+  generator_prompts:
+    default: .opencode/skills/showcase-image-generator/config/prompts.yaml
+    env: SITE_MAINTAINER_GENERATOR_PROMPTS
+
+# A project whose configured status has not seen repository activity for this
+# many days is flagged for review. It is a prompt to verify, never an automatic
+# status change.
+freshness:
+  status_stale_days: 180
 
 # Pages that carry platform and service claims, so checks know where to look.
 pages:

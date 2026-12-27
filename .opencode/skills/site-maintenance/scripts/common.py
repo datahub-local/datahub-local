@@ -1,7 +1,7 @@
 """Shared helpers for the site maintainer skills.
 
 Everything here is read-only: it gathers facts and parses files. No helper in
-this module writes to any source. Delivery lives in publish.py.
+this module writes to any source; the model edits the site directly.
 """
 
 from __future__ import annotations

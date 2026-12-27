@@ -129,11 +129,11 @@ hide:
   </div>
   <div class="work-grid">
     <article class="work-card">
-      <a class="work-card__art" href="projects/cloud-at-home/"><img src="assets/img/homelab_20260920_ai.jpg" alt="The DataHub.local cluster, a seven-node mini-PC rack in a dark studio setting"></a>
+      <a class="work-card__art" href="projects/cloud-at-home/"><img src="assets/img/homelab_20260920_ai.jpg" alt="The DataHub.local cluster, a six-node mini-PC rack in a dark studio setting"></a>
       <div class="work-card__body">
         <p class="work-card__tag">Platform</p>
         <h3 class="work-card__title"><a href="projects/cloud-at-home/">Cloud-at-home on mini-PCs</a></h3>
-        <p class="work-card__pitch">Seven mixed ARM64/AMD64 nodes assembled, provisioned, and operated entirely from Git.</p>
+        <p class="work-card__pitch">Six mixed ARM64/AMD64 nodes assembled, provisioned, and operated entirely from Git.</p>
         <div class="work-card__stack" aria-label="Stack"><span class="stack-chip">Kubernetes</span><span class="stack-chip">Ansible</span><span class="stack-chip">ArgoCD</span></div>
         <a class="work-card__link" href="projects/cloud-at-home/">Read the case study →</a>
       </div>
@@ -159,13 +159,13 @@ hide:
       </div>
     </article>
     <article class="work-card">
-      <a class="work-card__art" href="projects/mcp-platform/"><img src="assets/img/showcase/ai-agents/mcp-platform-cover.webp" alt="A docking hub of six identical read-only ports"></a>
+      <a class="work-card__art" href="projects/agent-api-gateway/"><img src="assets/img/showcase/ai-agents/agent-api-gateway-cover.webp" alt="A docking hub of six identical read-only ports"></a>
       <div class="work-card__body">
         <p class="work-card__tag">AI &amp; Agents</p>
-        <h3 class="work-card__title"><a href="projects/mcp-platform/">MCP platform</a></h3>
-        <p class="work-card__pitch">Read-only MCP servers that give local agents verifiable facts without unrestricted access.</p>
-        <div class="work-card__stack" aria-label="Stack"><span class="stack-chip">MCP</span><span class="stack-chip">Prometheus</span><span class="stack-chip">Loki</span></div>
-        <a class="work-card__link" href="projects/mcp-platform/">Read the case study →</a>
+        <h3 class="work-card__title"><a href="projects/agent-api-gateway/">Agent API gateway</a></h3>
+        <p class="work-card__pitch">LiteLLM gives agents one authenticated API entry to local and hosted models and the cluster's MCP tools.</p>
+        <div class="work-card__stack" aria-label="Stack"><span class="stack-chip">LiteLLM</span><span class="stack-chip">MCP</span><span class="stack-chip">Ollama</span></div>
+        <a class="work-card__link" href="projects/agent-api-gateway/">Read the case study →</a>
       </div>
     </article>
     <article class="work-card">

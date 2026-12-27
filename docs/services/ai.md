@@ -1,12 +1,13 @@
 # AI Services
 
-DataHub.local uses a **hybrid AI strategy**: local inference remains available for private or offline workloads, while cloud providers supply higher-capability models for interactive work and automation.
+DataHub.local uses a **hybrid AI strategy** with **LiteLLM as the single API entry point for agents**: local inference remains available for private or offline workloads, while cloud providers supply higher-capability models. LiteLLM exposes an OpenAI-compatible `/v1` endpoint for models and an MCP gateway at `/mcp` for the cluster's MCP tool servers.
 
-| Use case                                | Provider                                    |
-| --------------------------------------- | ------------------------------------------- |
-| **Interactive chat & coding assistant** | Claude (Anthropic)                          |
-| **Private/local inference**             | Ollama + Open WebUI                         |
-| **Agents & automated workflows**        | Gemini (free plan) + OpenRouter + Sympozium |
+| Use case                                | Provider                                                     |
+| --------------------------------------- | ------------------------------------------------------------ |
+| **Interactive chat & coding assistant** | Claude (Anthropic)                                           |
+| **Private/local inference**             | Ollama + Open WebUI                                          |
+| **Agent API gateway**                   | LiteLLM: `/v1` models and `/mcp` tools                       |
+| **Agents & automated workflows**        | Sympozium, Hermes, OpenCode via LiteLLM; n8n via Gemini/OpenRouter |
 
 ---
 
@@ -14,12 +15,26 @@ DataHub.local uses a **hybrid AI strategy**: local inference remains available f
 
 ```mermaid
 flowchart LR
-    subgraph "Inference"
+    subgraph "Clients"
+        User["👤 User"]
+        Agents["Agents\nSympozium · Hermes · OpenCode"]
+    end
+
+    subgraph "Gateway"
+        LiteLLM["LiteLLM\n/v1 models · /mcp tools"]
+    end
+
+    subgraph "Models"
         Claude["Claude\n(Anthropic)"]
         Gemini["Google Gemini\n(free plan)"]
         OpenRouter["OpenRouter\n(multi-model gateway)"]
+        OpenCodeGo["OpenCode Go\n(hosted models)"]
         Ollama["Ollama\n(local inference)"]
         WebUI["Open WebUI\n(private chat)"]
+    end
+
+    subgraph "Tools"
+        MCP["MCP servers\n15 registered servers"]
     end
 
     subgraph "Automation"
@@ -27,11 +42,14 @@ flowchart LR
         Airflow["Airflow\n(AI pipelines)"]
     end
 
-    User["👤 User"]
-
     User -->|"chat / coding"| Claude
     User -->|"private chat"| WebUI
     WebUI --> Ollama
+    Agents -->|"/v1 + /mcp"| LiteLLM
+    LiteLLM -->|"local model"| Ollama
+    LiteLLM -->|"hosted models"| OpenCodeGo
+    LiteLLM -->|"fallback + images"| OpenRouter
+    LiteLLM -->|"MCP tools"| MCP
     Gemini -->|"OpenAI-compatible API"| n8n
     OpenRouter -->|"OpenAI-compatible API"| n8n
     OpenRouter -->|"OpenAI-compatible API"| Airflow
@@ -71,11 +89,26 @@ Multi-model gateway used as overflow and fallback when Gemini free-tier limits a
 
 ---
 
+### :material-router-network: [LiteLLM](https://www.litellm.ai/)
+
+<div class="svc-tags"><span class="svc-tag">llm</span> <span class="svc-tag">gateway</span> <span class="svc-tag">mcp</span> <span class="svc-tag">agents</span></div>
+
+LiteLLM is the single authenticated API entry point for agents, serving both model calls and MCP tools through one origin. It listens on port 4000 internally and is published at `data-litellm.<gateway_hostname>`; no MCP server gets its own public route.
+
+- **Models (`/v1`)**: an OpenAI-compatible endpoint for local Ollama (`ollama/qwen3.5:4b`), OpenCode Go hosted models as the default route, and OpenRouter for same-model fallback and image generation. Clients use a LiteLLM virtual key; provider keys stay in LiteLLM.
+- **MCP gateway (`/mcp`)**: every active MCP server is registered in LiteLLM's `mcp_servers` catalog: `k8s`, `github`, `trino`, `firecrawl`, `n8n`, `postgres`, `argocd`, `grafana`, `slack`, `opendesign`, `opencode`, `homelab_facts`, `semantic`, `semantic_finance`, and `utils`. `/mcp` exposes every server the caller may access; `/<alias>/mcp` exposes one server. Firecrawl is restricted to `firecrawl_scrape`, `firecrawl_search`, and `firecrawl_map`.
+- **Authentication**: clients present a LiteLLM virtual key (for example `x-litellm-api-key`) or complete OAuth 2.1 discovery and dynamic client registration through Dex SSO. The client's admission credential is never forwarded upstream; LiteLLM handles upstream access server-side.
+- **Consumers**: OpenCode and Hermes use LiteLLM as their only entry point for both model calls and MCP tools. Sympozium runs its model calls through LiteLLM and discovers in-cluster MCP servers from its own catalog.
+
+See [Agent API gateway](../projects/agent-api-gateway.md) for the gateway case study.
+
+---
+
 ### :material-robot-happy: [n8n AI Agents](https://n8n.io/)
 
 <div class="svc-tags"><span class="svc-tag">ai-agents</span> <span class="svc-tag">automation</span> <span class="svc-tag">llm</span> <span class="svc-tag">workflows</span></div>
 
-n8n hosts all AI agent workflows, combining AI nodes (AI Agent, OpenAI → Gemini/OpenRouter, LangChain, embeddings, vector stores) with real-world integrations. Workflows are stored in [datahub-local-workflows/n8n/](https://github.com/datahub-local/datahub-local-workflows).
+n8n hosts all AI agent workflows, combining AI nodes (AI Agent, OpenAI → Gemini/OpenRouter, LangChain, embeddings, vector stores) with real-world integrations. Workflows are stored in [datahub-local-ai/agents/n8n/](https://github.com/datahub-local/datahub-local-ai/tree/main/agents/n8n).
 
 **Example workflows:**
 
