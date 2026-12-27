@@ -722,10 +722,10 @@
     },
     cwwk: {
       name: "CWWK NAS",
-      role: "NAS and AMD64 worker",
-      desc: "The NAS runs the NFS file server and Garage object storage while joining the cluster as an AMD64 worker.",
+      role: "NAS",
+      desc: "The NAS runs the NFS file server used by the cluster for Garage object storage and shared volumes.",
       specs: [
-        ["Role", "NAS and AMD64 worker"],
+        ["Role", "NAS"],
         ["CPU", "Intel N305, 8 cores"],
         ["RAM", "16 GB"],
         ["Storage", "128 GB NVMe boot, 3 × 1 TB SSD RAID"],

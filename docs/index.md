@@ -129,11 +129,11 @@ hide:
   </div>
   <div class="work-grid">
     <article class="work-card">
-      <a class="work-card__art" href="projects/cloud-at-home/"><img src="assets/img/homelab_20260920_ai.jpg" alt="The DataHub.local cluster, a seven-node mini-PC rack in a dark studio setting"></a>
+      <a class="work-card__art" href="projects/cloud-at-home/"><img src="assets/img/homelab_20260920_ai.jpg" alt="The DataHub.local cluster, a six-node mini-PC rack in a dark studio setting"></a>
       <div class="work-card__body">
         <p class="work-card__tag">Platform</p>
         <h3 class="work-card__title"><a href="projects/cloud-at-home/">Cloud-at-home on mini-PCs</a></h3>
-        <p class="work-card__pitch">Seven mixed ARM64/AMD64 nodes assembled, provisioned, and operated entirely from Git.</p>
+        <p class="work-card__pitch">Six mixed ARM64/AMD64 nodes assembled, provisioned, and operated entirely from Git.</p>
         <div class="work-card__stack" aria-label="Stack"><span class="stack-chip">Kubernetes</span><span class="stack-chip">Ansible</span><span class="stack-chip">ArgoCD</span></div>
         <a class="work-card__link" href="projects/cloud-at-home/">Read the case study →</a>
       </div>

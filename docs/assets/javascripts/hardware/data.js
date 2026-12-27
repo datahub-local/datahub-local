@@ -278,11 +278,11 @@ export const DEVICES = [
     id: "cwwk",
     name: "CWWK X86-P5 Pocket NAS",
     shortName: "CWWK NAS",
-    role: "NAS and AMD64 worker",
+    role: "NAS",
     slot: "Storage shelf",
     kind: "nas",
     summary:
-      "An Intel N305 board inside a compact NAS build. It serves NFS and Garage object storage, and it still joins the cluster as an x86 worker.",
+      "An Intel N305 board inside a compact NAS build. It serves NFS storage for Garage object storage and shared cluster volumes.",
     specs: [
       ["CPU", "Intel Core i3-N305, 8 cores, 8 threads, up to 3.8 GHz"],
       ["RAM", "16 GB DDR5 SO-DIMM"],

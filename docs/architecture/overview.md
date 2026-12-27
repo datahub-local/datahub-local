@@ -11,7 +11,7 @@ Pick a node, the switch, or the UPS to inspect its role and specifications. Sele
 <div class="cluster-map" id="cluster-map-widget">
   <section class="cluster-panel" aria-labelledby="cluster-stage-title">
     <div class="cluster-panel__head">
-      <h3 class="cluster-panel__title" id="cluster-stage-title">Seven nodes, one rack fabric</h3>
+      <h3 class="cluster-panel__title" id="cluster-stage-title">Six nodes, one rack fabric</h3>
       <div class="cluster-legend" aria-label="Role legend">
         <span class="cluster-legend__item"><i class="cluster-dot cluster-dot--arm"></i>ARM64</span>
         <span class="cluster-legend__item"><i class="cluster-dot cluster-dot--amd"></i>AMD64</span>
@@ -77,7 +77,7 @@ Pick a node, the switch, or the UPS to inspect its role and specifications. Sele
         <span class="cluster-node__meta">8c/16t · 48 GB</span>
       </button>
       <button class="cluster-node cluster-node--cwwk" type="button" data-node="cwwk" aria-pressed="false" style="--i: 6">
-        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--nas"></span><span class="cluster-node__kind">NAS + AMD64</span></span>
+        <span class="cluster-node__top"><span class="cluster-dot cluster-dot--nas"></span><span class="cluster-node__kind">NAS</span></span>
         <span class="cluster-node__name">CWWK NAS</span>
         <span class="cluster-node__meta">N305 · 3×1 TB RAID</span>
       </button>
@@ -161,7 +161,6 @@ graph TB
             subgraph AMD["AMD64 Workers"]
                 W4["🔵 amd-1\nCHUWI AuBox 32G"]:::amdWorker
                 W5["🔵 amd-2\nAMD64 worker"]:::amdWorker
-                W6["💾 nas\nCWWK X86-P5 N305"]:::amdWorker
             end
 
             subgraph ARM["ARM64 Workers"]
@@ -203,7 +202,7 @@ graph TB
 
     W4["🔵 datahublocal-amd-1\nCHUWI AuBox · 48 GB\nAMD Ryzen 7 8745HS\nHeavy Compute Worker"]:::amdNode
     W5["💻 datahublocal-amd-2\nLenovo Legion · 24 GB\nAMD Ryzen 5 5600H + RTX 3060M\nOllama · GPU Worker"]:::amdNode
-    W6["💾 datahublocal-nas\nCWWK X86-P5 N305 · 16 GB\n3×1 TB HDD RAID + 128 GB NVMe\nNAS Worker · Garage S3 · NFS"]:::amdNode
+    NAS["💾 CWWK X86-P5 N305\n16 GB · 3×1 TB HDD RAID + 128 GB NVMe\nNAS · NFS shared storage"]
 
     UPS --> SW
     SW --> CP
@@ -212,20 +211,19 @@ graph TB
     SW --> W3
     SW --> W4
     SW --> W5
-    SW --> W6
+    SW --> NAS
 ```
 
 ### Cluster Nodes
 
 | Node                  | Hardware                                            | Role          | CPU                | Cores / Threads | GPU       | RAM  | OS        |
 | --------------------- | --------------------------------------------------- | ------------- | ------------------ | --------------- | --------- | ---- | --------- |
-| `datahublocal-orpi-0` | OrangePi 4 LTS                                      | Control Plane | ARM64 (RK3399)     | 6 / 6           | -         | 4GB  | Debian 13 |
+| `datahublocal-orpi-0` | OrangePi 4 LTS                                      | Control Plane | ARM64 (RK3399)     | 4 / 4           | -         | 4GB  | Debian 13 |
 | `datahublocal-orpi-1` | OrangePi 5B (16 GB)                                 | Worker        | ARM64 (RK3588)     | 8 / 8           | -         | 16GB | Debian 13 |
 | `datahublocal-orpi-2` | OrangePi 5B (16 GB)                                 | Worker        | ARM64 (RK3588)     | 8 / 8           | -         | 16GB | Debian 13 |
 | `datahublocal-orpi-3` | OrangePi 5B (16 GB)                                 | Worker        | ARM64 (RK3588)     | 8 / 8           | -         | 16GB | Debian 13 |
 | `datahublocal-amd-1`  | CHUWI AuBox (, 48 GB)                               | Heavy worker  | AMD64 (AMD 8745HS) | 8 / 16          | Rad 680   | 48GB | Debian 13 |
 | `datahublocal-amd-2`  | Lenovo Legion (AMD Ryzen 5 5600H, 24 GB, RTX 3060M) | GPU worker    | AMD64 (AMD 5600H)  | 6 / 12          | RTX 3060M | 24GB | Debian 13 |
-| `datahublocal-nas`    | CWWK X86-P5 (N305, 16 GB, RAID 3×1TB + 128 GB NVMe) | NAS + Worker  | AMD64 (Intel N305) | 8 / 8           | -         | 16GB | Debian 12 |
 
 **Kubernetes distribution:** K3s v1.36 (lightweight, production-ready)  
 **Container runtime:** containerd 2.2
@@ -247,6 +245,8 @@ Services are organized into **namespaces by concern**, each managed as a separat
 | `security`    | cert-manager, Dex (OIDC), OAuth2-proxy, Tailscale                                                                                |
 | `media`       | CommaFeed (RSS), MusicGrabber                                                                                                    |
 | `other`       | Homepage dashboard, ConvertX, IT Tools, Mazanoke, Omni Tools, Stirling PDF                                                       |
+| `agent-sandbox-system` | Agent Sandbox controller and webhook for the gVisor sandbox runtime                                                      |
+| `sympozium-system`     | Sympozium runtime namespace and NATS bridge                                                                              |
 
 ---
 

@@ -85,7 +85,7 @@ extra:
   platform:
     projects: 15
     featured_projects: 6
-    nodes: 7
+    nodes: 6
     architectures: 2
     services: "25+"
     cores: 52

@@ -99,11 +99,11 @@ full case study with the problem, approach, technologies, outcome, and source.
 
 <div class="grid cards" markdown>
 
-- ![The DataHub.local cluster, a seven-node mini-PC rack in a dark studio setting](../assets/img/homelab_20260920_ai.jpg)
+- ![The DataHub.local cluster, a six-node mini-PC rack in a dark studio setting](../assets/img/homelab_20260920_ai.jpg)
 
     :material-server-network: **[Cloud-at-home on mini-PCs](cloud-at-home.md)**
 
-    A seven-node heterogeneous Kubernetes cluster assembled, provisioned, and
+    A six-node heterogeneous Kubernetes cluster assembled, provisioned, and
     operated from Git.
 
 - ![Concentric brass rings converging on one aligned notch](../assets/img/showcase/platform-operations/gitops-platform-cover.webp)
