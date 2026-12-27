@@ -14,20 +14,18 @@ transformation, and visualization, assembled and operated at home.
   ![A wide dark lake surface with a wall of translucent layered strata rising from it](../assets/img/showcase/data-analytics/lakehouse-core-hero.webp){ width="1024" }
 </figure>
 
-<div class="system-flow" role="img" aria-label="System flow: S3 and Kafka sources, then dbt models, then Polaris catalog, then Trino, then Superset.">
+<div class="system-flow" role="img" aria-label="System flow: S3 and Kafka sources, then dbt models, then Trino, then Superset.">
   <p class="system-flow__label">System flow</p>
   <ol class="system-flow__list">
     <li class="system-flow__node"><span class="system-flow__index">01</span><span class="system-flow__name">S3 + Kafka sources</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
     <li class="system-flow__node"><span class="system-flow__index">02</span><span class="system-flow__name">dbt models</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Polaris catalog</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">03</span><span class="system-flow__name">Trino tables</span></li>
     <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Trino</span></li>
-    <li class="system-flow__arrow" aria-hidden="true">→</li>
-    <li class="system-flow__node"><span class="system-flow__index">05</span><span class="system-flow__name">Superset</span></li>
+    <li class="system-flow__node"><span class="system-flow__index">04</span><span class="system-flow__name">Superset</span></li>
   </ol>
-  <p class="system-flow__note">Data lands from S3 or Kafka, dbt builds the tables, and Trino serves them to Superset.</p>
+  <p class="system-flow__note">Data lands from S3 or Kafka, dbt builds the Trino tables, Polaris catalogs them, and Trino serves them to Superset.</p>
 </div>
 
 ## Problem

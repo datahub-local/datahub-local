@@ -66,7 +66,7 @@ images, and line-item rows stay private.
 
 ## Technologies
 
-- **Gmail fetch and OCR** for capturing invoices and receipts
+- **Email fetch and OCR** for capturing invoices and receipts
 - **S3** and **Kafka** through **Redpanda** as data sources
 - **Garage S3**, **Iceberg**, and **Apache Polaris** for storage and catalog
 - **dbt** for normalization, aggregation models, and tests

@@ -78,7 +78,7 @@ Superset provides a self-hosted alternative to Tableau or Looker. Charts, dashbo
 
 <div class="svc-tags"><span class="svc-tag">streaming</span> <span class="svc-tag">kafka</span> <span class="svc-tag">event-driven</span> <span class="svc-tag">messaging</span></div>
 
-Redpanda replaces Kafka with a leaner, faster, single-binary implementation. Used for streaming events between services, ingesting data in real time, and landing data on Kafka topics that dbt transforms into Trino tables. The included Console UI makes it easy to inspect topics and consumer groups. Deployed as a 3-broker cluster.
+Redpanda replaces Kafka with a leaner, faster, single-binary implementation. Used for streaming events between services, ingesting data in real time, and landing raw data on Kafka topics before it is transformed by dbt into Trino tables. The included Console UI makes it easy to inspect topics and consumer groups. Deployed as a 3-broker cluster.
 
 ---
 

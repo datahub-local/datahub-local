@@ -184,7 +184,7 @@ hide:
         <p class="work-card__tag">Application</p>
         <h3 class="work-card__title"><a href="projects/bodega/">Bodega shopping analytics</a></h3>
         <p class="work-card__pitch">Supermarket invoices become a structured dataset and a weekly spend digest, with no rows published.</p>
-        <div class="work-card__stack" aria-label="Stack"><span class="stack-chip">Airflow</span><span class="stack-chip">Iceberg</span><span class="stack-chip">Superset</span></div>
+        <div class="work-card__stack" aria-label="Stack"><span class="stack-chip">S3</span><span class="stack-chip">dbt</span><span class="stack-chip">Trino</span></div>
         <a class="work-card__link" href="projects/bodega/">Read the case study →</a>
       </div>
     </article>
@@ -235,7 +235,7 @@ hide:
     </section>
     <section class="cap-card">
       <h3>Data &amp; AI platform</h3>
-      <p>The data platform runs Garage, Iceberg, Polaris, and Trino, with streaming on Redpanda and orchestration through Airflow, dbt, and dlt; the AI platform runs local Ollama inference and Sympozium agents. <a href="services/data/">Data Stack</a> · <a href="services/ai/">AI</a></p>
+      <p>The data platform runs Garage, Iceberg, Polaris, and Trino, with data landing from S3 or Kafka, streaming on Redpanda, and transformations in dbt; the AI platform runs local Ollama inference and Sympozium agents. <a href="services/data/">Data Stack</a> · <a href="services/ai/">AI</a></p>
     </section>
   </div>
 
