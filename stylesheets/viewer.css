@@ -1,0 +1,123 @@
+/* ================================================
+   REUSABLE 3D VIEWER
+   Stage chrome that any Three.js scene can reuse.
+   Colours come from CSS variables set by viewer/stage.js.
+   ================================================ */
+.viewer {
+  position: relative;
+}
+
+.viewer-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+
+.viewer-canvas:focus-visible {
+  outline: 2px solid var(--viewer-accent, var(--dh-moss-light));
+  outline-offset: -4px;
+}
+
+.viewer-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.viewer-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.viewer-line {
+  stroke: var(--viewer-line, var(--border));
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.viewer-line.is-visible {
+  opacity: 1;
+}
+
+.viewer-label {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.viewer-label__dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--viewer-accent, var(--dh-moss-light));
+  box-shadow: 0 0 0 3px var(--viewer-accent-soft, rgba(163, 207, 122, 0.16));
+  opacity: 0;
+  transition: opacity 0.18s ease, background-color 0.18s ease;
+}
+
+.viewer-label__text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.18rem 0.48rem;
+  border-radius: 99rem;
+  border: 1px solid var(--viewer-line, rgba(127, 175, 90, 0.34));
+  background: var(--viewer-surface, rgba(14, 17, 22, 0.82));
+  color: var(--viewer-text, var(--dh-cream));
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  backdrop-filter: blur(4px);
+}
+
+.viewer-label.is-visible .viewer-label__dot,
+.viewer-label.is-visible .viewer-label__text {
+  opacity: 1;
+}
+
+.viewer-label.is-active .viewer-label__text {
+  background: var(--viewer-accent, var(--dh-moss-light));
+  border-color: var(--viewer-accent, var(--dh-moss-light));
+  color: var(--viewer-on-accent, var(--dh-ink));
+}
+
+.viewer-label.is-active .viewer-label__dot {
+  background: var(--viewer-text, var(--dh-cream));
+  box-shadow: 0 0 0 3px var(--viewer-accent-soft, rgba(163, 207, 122, 0.16));
+}
+
+@media (max-width: 640px) {
+  .viewer-label__text {
+    padding: 0.12rem 0.26rem;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-line,
+  .viewer-label__dot,
+  .viewer-label__text {
+    transition: none;
+  }
+}

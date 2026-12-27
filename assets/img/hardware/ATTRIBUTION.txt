@@ -1,0 +1,38 @@
+# Hardware reference media
+
+The interactive hardware page uses local copies of the images below as product
+references for the 3D models. The models are built from the photos and plans,
+not from the images themselves.
+
+## Own photos
+
+- `rack.webp`, `pdu.webp` (power strip), and `psu.webp` (Lenovo Legion charger):
+  crops from the December 2026 homelab photographs by Alvaro Santos Andres.
+  The photos predate the move of the Legion charger from the roof to the rear.
+
+## Manufacturer and publication images
+
+- `ups.webp`: CyberPower CP1500EPFCLCD front product image.
+  Source: https://www.cyberpower.com/eu/en/product/sku/cp1500epfclcd
+  Credit: CyberPower.
+- `switch.webp`: HORACO HC-SWTGW218AS product image.
+  Source: https://www.horaconetworks.com/products/horaco-hc-swtgw218as
+  Manual: https://www.horaconetworks.com/pages/web-manuals-for-horaco-products
+  Credit: HORACO.
+- `chuwiaubox.webp`: CHUWI AuBox 8745HS port layout.
+  Source: https://blog.chuwi.com/wp-content/uploads/2025/02/2.jpg
+  Credit: CHUWI.
+- `orpi5b.webp`: OrangePi 5B board layout.
+  Source: http://www.orangepi.org/img/pi5-plus/pi5b-1.png
+  Credit: OrangePi.
+- `orpi4lts.webp`: OrangePi 4 LTS product image, orange background removed.
+  Source: http://www.orangepi.org/img/computersAndMmicrocontrollers/4%20LTS/product.png
+  Credit: OrangePi.
+- `cwwk.webp`: CWWK Pocket NAS (N100/N200/i3-N305) product render, white
+  background removed.
+  Source: https://cwwk.com/cdn/shop/files/cwwk.jpg?v=1754385650&width=2000
+  Credit: CWWK.
+- `legion-plan.webp`: Lenovo Legion 5 15-inch exploded view, redrawn as
+  transparent line art from page 24 of the service manual.
+  Source: https://download.lenovo.com/Consumer/mobiles_pub/legion_5_15_17_6_hmm.pdf
+  Credit: Lenovo, 2021.
